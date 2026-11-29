@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fallout 76 — Зимнее обновление 2026 | Полный разбор PTS (Atomic Hut)</title>
+  <meta name="description" content="Полный разбор зимнего обновления Fallout 76 (1 декабря 2026): Мировые питомцы, редизайн Долины Скайлайн и квест «Мозговой штурм», Охоты за головами, 27-й сезон, оружие и рыбалка.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Fallout 76 — Зимнее обновление 2026 | Полный разбор PTS">
+  <meta property="og:description" content="Мировые питомцы, Долина Скайлайн и квест «Мозговой штурм», Охоты за головами, 27-й и 2-й легаси-сезоны, оружие, Золотой аксолотль и FAQ.">
+  <meta property="og:image" content="images/pets_banner.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #0b0d10;
+      --bg-surface: #14171e;
+      --bg-elevated: #1b1f29;
+      --bg-hover: #232836;
+      --border: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #eef1f5;
+      --text-secondary: #b7c0ce;
+      --text-muted: #848f9f;
+      --accent: #f0a830;
+      --accent-soft: rgba(240, 168, 48, 0.14);
+      --accent-glow: rgba(240, 168, 48, 0.22);
+      --warn: #e05a47;
+      --warn-soft: rgba(224, 90, 71, 0.13);
+      --info: #3ab8c4;
+      --info-soft: rgba(58, 184, 196, 0.12);
+      --link: #ffd166;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    body[data-theme="pets"] {
+      --accent: #e88a34;
+      --accent-soft: rgba(232, 138, 52, 0.14);
+      --accent-glow: rgba(232, 138, 52, 0.24);
+    }
+    body[data-theme="skyline"] {
+      --accent: #e04848;
+      --accent-soft: rgba(224, 72, 72, 0.14);
+      --accent-glow: rgba(224, 72, 72, 0.22);
+    }
+    body[data-theme="headhunts"] {
+      --accent: #d9a73b;
+      --accent-soft: rgba(217, 167, 59, 0.14);
+      --accent-glow: rgba(217, 167, 59, 0.22);
+    }
+    body[data-theme="seasons"] {
+      --accent: #f2c12e;
+      --accent-soft: rgba(242, 193, 46, 0.14);
+      --accent-glow: rgba(242, 193, 46, 0.22);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-base);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.66;
+      color: var(--text-primary);
+      background:
+        radial-gradient(ellipse 90% 45% at 50% -8%, var(--accent-glow), transparent 62%),
+        radial-gradient(ellipse 70% 50% at 85% 95%, rgba(28, 38, 56, 0.45), transparent 65%),
+        var(--bg-base);
+      transition: background 0.35s ease;
+    }
+
+    /* Subtle dark grunge grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.035;
+      background-image: radial-gradient(rgba(255,255,255,0.6) 0.5px, transparent 0.5px);
+      background-size: 4px 4px;
+    }
+
+    /* Top Brand Bar */
+    .site-header {
+      position: relative;
+      z-index: 2;
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 13, 16, 0.85);
+      backdrop-filter: blur(12px);
+    }
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+      color: #111;
+      background: linear-gradient(135deg, #ffd166, var(--accent));
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+    .brand-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .status-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transform: skewX(-10deg);
+      border-radius: 4px;
+    }
+    .badge span { transform: skewX(10deg); }
+    .badge-pts {
+      background: var(--accent);
+      color: #101216;
+    }
+    .badge-date {
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+    }
+
+    /* Sticky 4-Tab Bar */
+    .tabs-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 13, 16, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .tabs-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      line-height: 1.25;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: inset 0 -2px 0 var(--accent), 0 6px 18px rgba(0,0,0,0.3);
+    }
+    .tab-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.08);
+      color: var(--text-muted);
+    }
+    .tab-btn.active .tab-num {
+      background: var(--accent);
+      color: #111;
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 24px 18px 72px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeSlide 0.28s ease;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      background: #000;
+      position: relative;
+    }
+    .hero-banner img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+    }
+    .hero-banner img:hover {
+      transform: scale(1.01);
+    }
+
+    /* Quick In-Section Subnav */
+    .subnav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .subnav a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+    }
+    .subnav a:hover {
+      color: #fff;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Typography & Section Header */
+    .section-header {
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(28px, 4.4vw, 38px);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.18;
+      margin: 0 0 10px;
+      color: #fff;
+    }
+    .lead {
+      font-size: 17px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(21px, 3vw, 25px);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #fff;
+      margin: 28px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .content-card > h2:first-child {
+      margin-top: 0;
+    }
+    h3 {
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 22px 0 10px;
+    }
+    p {
+      margin: 0 0 12px;
+      color: var(--text-primary);
+    }
+    p:last-child { margin-bottom: 0; }
+    .sub-label {
+      font-weight: 600;
+      color: #fff;
+      margin-top: 16px;
+      margin-bottom: 8px;
+    }
+    .muted-note {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 209, 102, 0.38);
+      text-underline-offset: 3px;
+      transition: color 0.15s ease, text-decoration-color 0.15s ease;
+    }
+    a:hover {
+      color: #fff;
+      text-decoration-color: #fff;
+    }
+
+    /* Modular Content Cards */
+    .content-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.018) 0%, transparent 100%), var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      scroll-margin-top: 84px;
+    }
+
+    /* Lists */
+    ul {
+      margin: 0 0 14px;
+      padding-left: 22px;
+    }
+    ul:last-child { margin-bottom: 0; }
+    li {
+      margin-bottom: 7px;
+      color: var(--text-primary);
+    }
+    li:last-child { margin-bottom: 0; }
+    li > ul {
+      margin-top: 6px;
+      margin-bottom: 6px;
+    }
+    li::marker {
+      color: var(--accent);
+    }
+
+    .pipboy-path {
+      list-style: none;
+      padding-left: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 16px;
+    }
+    .pipboy-path li {
+      margin: 0;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: rgba(58, 184, 196, 0.09);
+      border: 1px solid rgba(58, 184, 196, 0.28);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      color: #d8f6f8;
+    }
+
+    .pill-list {
+      list-style: none;
+      padding-left: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 16px;
+    }
+    .pill-list li {
+      margin: 0;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      font-size: 14.5px;
+    }
+
+    /* Command & Passive & Two-Col Grids */
+    .command-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 10px 0 16px;
+    }
+    .command-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 14.5px;
+    }
+
+    .passive-grid, .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+    .passive-card, .mini-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      border-top: 2px solid var(--accent);
+    }
+    .passive-card h3, .mini-card h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      color: #fff;
+      font-size: 17px;
+    }
+    .passive-card p {
+      font-size: 14.5px;
+      margin-bottom: 8px;
+    }
+    .passive-card p:last-child { margin-bottom: 0; }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      margin: 16px 0;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+    }
+    .callout-warn {
+      border-left-color: var(--warn);
+      background: var(--warn-soft);
+    }
+    .callout-info {
+      border-left-color: var(--info);
+      background: var(--info-soft);
+    }
+    .callout-note {
+      border-left-color: rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.045);
+    }
+    .callout-accent {
+      border-left-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Link Banners */
+    .link-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .link-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      font-weight: 600;
+      margin: 8px 0;
+      width: fit-content;
+      max-width: 100%;
+    }
+    .link-stack .link-banner { margin: 0; }
+
+    /* Media / Images */
+    .media-card {
+      margin: 16px 0 18px;
+      position: relative;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #090b0e;
+    }
+    .media-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+      transition: opacity 0.2s ease;
+    }
+    .media-card img:hover {
+      opacity: 0.94;
+    }
+    .media-card.media-tall {
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .media-card.media-compact {
+      max-width: 540px;
+      margin: 10px 0 12px;
+      border-radius: 6px;
+    }
+    .zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(10, 12, 16, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+      backdrop-filter: blur(6px);
+    }
+    .media-compact .zoom-hint { display: none; }
+
+    /* Collapsible FAQ */
+    .faq-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-header h2 {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    .faq-toggle-all {
+      appearance: none;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .faq-toggle-all:hover {
+      color: #fff;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: border-color 0.18s ease;
+    }
+    .faq-item:last-child { margin-bottom: 0; }
+    .faq-item[open] {
+      border-color: var(--accent);
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 44px 14px 16px;
+      position: relative;
+      color: #fff;
+      user-select: none;
+      line-height: 1.45;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent);
+      transition: transform 0.2s ease;
+    }
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+    .faq-body {
+      padding: 0 16px 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      color: var(--text-secondary);
+    }
+    .faq-body p, .faq-body li {
+      color: var(--text-secondary);
+    }
+
+    /* Bottom Section Pager */
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+    .pager-btn {
+      appearance: none;
+      flex: 1 1 220px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+    .pager-btn.next {
+      text-align: right;
+      align-items: flex-end;
+    }
+    .pager-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+    .pager-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Footer */
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(5, 7, 10, 0.94);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-toolbar {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 1002;
+      display: flex;
+      gap: 8px;
+    }
+    .lb-btn {
+      appearance: none;
+      background: rgba(24, 28, 36, 0.92);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lb-btn:hover {
+      border-color: var(--accent);
+      background: #272d3b;
+    }
+    .lightbox-scroll {
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 38px;
+    }
+    .lightbox-scroll.zoomed {
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 86vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+      cursor: zoom-in;
+    }
+    .lightbox-scroll.zoomed img {
+      max-width: none;
+      max-height: none;
+      width: auto;
+      height: auto;
+      cursor: zoom-out;
+      margin: auto;
+    }
+    .lightbox-caption {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 18, 24, 0.88);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      max-width: 90vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: none;
+    }
+
+    /* Back to top */
+    .to-top {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 50;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: rgba(20, 23, 30, 0.92);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+    .to-top.show { display: flex; }
+    .to-top:hover { border-color: var(--accent); color: var(--accent); }
+
+    @media (max-width: 760px) {
+      .tabs-inner {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 8px 12px;
+        gap: 6px;
+      }
+      .tab-btn {
+        font-size: 12.5px;
+        padding: 8px 8px;
+        gap: 5px;
+      }
+      .content-card {
+        padding: 18px 16px;
+      }
+      .command-grid, .passive-grid, .two-col-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-theme="pets">
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">76</div>
+        <div>
+          <div class="brand-title">Fallout 76 · Зимнее обновление</div>
+          <div class="brand-sub">Atomic Hut — полный обзор обновления с PTS</div>
+        </div>
+      </div>
+      <div class="status-badges">
+        <span class="badge badge-pts"><span>PTS</span></span>
+        <span class="badge badge-date"><span>1 декабря 2026</span></span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-bar" aria-label="Разделы обновления">
+    <div class="tabs-inner">
+      <button type="button" class="tab-btn active" data-tab="pets">
+        <span class="tab-num">1</span> 🐶 Питомцы
+      </button>
+      <button type="button" class="tab-btn" data-tab="skyline">
+        <span class="tab-num">2</span> 🧭 Скайлайн и квест
+      </button>
+      <button type="button" class="tab-btn" data-tab="headhunts">
+        <span class="tab-num">3</span> ⛷ Охоты за головами
+      </button>
+      <button type="button" class="tab-btn" data-tab="seasons">
+        <span class="tab-num">4</span> 🎟 Сезоны и правки
+      </button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <article class="tab-panel active" id="panel-pets" data-tab="pets">
+      
+<div class="hero-banner">
+  <img src="images/pets_banner.webp" alt="Баннер: Мировые питомцы" class="zoomable" data-caption="Мировые питомцы">
+</div>
+
+<nav class="subnav" aria-label="Навигация по разделу">
+  <a href="#pets-controls">Призыв и управление</a>
+  <a href="#pets-types">Виды и где взять</a>
+  <a href="#pets-menu">Развитие и бонусы</a>
+  <a href="#pets-leveling">Прокачка и сроки</a>
+  <a href="#pets-passives">Пассивки</a>
+  <a href="#pets-faq">FAQ</a>
+</nav>
+
+<div class="verbatim-source" data-src="Pets.docx">
+  <header class="section-header">
+    <h1>🐶 Мировые питомцы</h1>
+    <p class="lead">Пора взять свою довольную свининку, пёселя, котейку или когтика и хорошенько их выгулять.</p>
+  </header>
+
+  <div class="callout callout-warn">
+    <strong>❗️ВАЖНО: Вся информация была взята с тестового клиента и файлов PTS. Данные на Live-серверах, в т.ч. значения могут измениться.</strong>
+  </div>
+
+  <section class="content-card" id="pets-controls">
+    <h2>Как призывать и управлять питомцем?</h2>
+    <p>Где бы вы ни находились — вам доступен любой питомец из вашей коллекции через вкладку пип-боя:</p>
+    <ul class="pipboy-path">
+      <li>ПРМТ ➡️ ПИТОМЦЫ</li>
+      <li>STATS ➡️ PETS</li>
+    </ul>
+
+    <div class="callout callout-info">
+      <p><strong>Важно отметить</strong>: как только вы возьмете с собой любого питомца — питомец из вашего лагеря пропадет.</p>
+      <p>Питомец может или гулять с вами, или сидеть в лагере. Даже если у вас очень много питомцев — бегать с одним и посадить в лагерь другого нельзя.</p>
+    </div>
+
+    <p>Когда вы отзываете питомца, в C.A.M.P. возвращается тот питомец, которому соответствует домик в C.A.M.P.</p>
+    <p>Старая механика «подарков» сохраняется: питомец продолжает время от времени приносить случайные легендарные предметы, даже когда бродит вместе с вами по Пустоши.</p>
+
+    <p class="sub-label">Управление питомцем разделено на команды:</p>
+    <div class="command-grid">
+      <div class="command-item">➡️ — <strong>Следовать</strong> (питомец бежит за вами)</div>
+      <div class="command-item">⬇️ — <strong>Ждать</strong> (питомец остается на месте)</div>
+      <div class="command-item">🛡 — <strong>Защищать</strong> (питомец дает отпор тем, кто нападает на вас)</div>
+      <div class="command-item">🗡 — <strong>Атаковать</strong> (питомец сам нападает на врагов, когда это возможно)</div>
+    </div>
+
+    <p class="sub-label">Как вызвать колесо команд (на ПК):</p>
+    <ul>
+      <li><strong>Стоя вплотную к питомцу</strong>: наведитесь на питомца и нажмите "E" (по умолчанию). На выбор даются 4 команды и знакомое взаимодействие "погладить/голос/лежать"</li>
+      <li><strong>Находясь на расстоянии от питомца</strong>: вызовите колесо эмоций через "G" и переключайтесь на колесо команд и обратно на кнопку "E"</li>
+    </ul>
+
+    <div class="callout callout-note">
+      💀 Метками можно отправлять питомца к точке или на противника. Поддерживается постановка меток в режиме V.A.T.S.
+    </div>
+  </section>
+
+  <section class="content-card" id="pets-types">
+    <h2>Какие питомцы есть в игре?</h2>
+    <p>На зиму 2026 года всем игрокам доступны 4 вида питомцев:</p>
+    <ul class="pill-list">
+      <li><strong>🐱 Кошка</strong></li>
+      <li><strong>🐶Собака</strong></li>
+      <li><strong>🐷 Радкабан</strong></li>
+      <li><strong>🦎 Коготь смерти</strong></li>
+    </ul>
+    <ul>
+      <li>У каждого вида может быть доступен определенный питомец с уникальной окраской или обликом.</li>
+      <li>Ваша коллекция зависит от того, сколько питомцев вы покупали за атомы, билеты сезона или реальные деньги в Steam, магазинах консолей и других местах.</li>
+    </ul>
+
+    <h2>Где взять своего первого питомца?</h2>
+    <ul>
+      <li>‼️<strong>Бесплатно:</strong> В день выхода обновления все игроки бесплатно могут забрать <a href="https://rueso.ru/f76-atomic-shop/008b120e-black-shepherd" target="_blank" rel="noopener">Черную овчарку</a> в атомшопе (будьте внимательны - акция, скорее всего, будет временной).</li>
+      <li><u><strong>В 27 сезоне</strong></u> игрокам за билеты сезона будут доступны:
+        <ul>
+          <li>🐱 <a href="https://rueso.ru/f76-atomic-shop/00928044-vault-tec-robopaw-steel-cat" target="_blank" rel="noopener">Стальной кот Роболап от "Волт-Тек"</a></li>
+          <li>🐶<a href="https://rueso.ru/f76-atomic-shop/00928043-vault-tec-robopaw-steel-dog" target="_blank" rel="noopener">Стальной пес Роболап от "Волт-Тек"</a></li>
+          <li>🐷 <a href="https://rueso.ru/f76-atomic-shop/00924dcb-blood-eagle-radhog" target="_blank" rel="noopener">Радкабан Кровавых Орлов</a></li>
+        </ul>
+      </li>
+      <li>В магазинах Steam, Xbox, PlayStation и других магазинах цифровых товаров будут доступны:
+        <ul>
+          <li>🦎 Deathclaw Pet Bundle (в набор включен <a href="https://rueso.ru/f76-atomic-shop/008a52b4-deathclaw" target="_blank" rel="noopener">Коготь Смерти</a>)</li>
+          <li>Pet Trainer Bundle. В набор включены:
+            <ul>
+              <li>🐱 <a href="https://rueso.ru/f76-atomic-shop/0090abc2-siamese-cat" target="_blank" rel="noopener">Сиамская кошка</a></li>
+              <li>🐶 <a href="https://rueso.ru/f76-atomic-shop/0090abc3-plott-hound" target="_blank" rel="noopener">Плоттхаунд</a></li>
+              <li>🐷 <a href="https://rueso.ru/f76-atomic-shop/0090abc4-hampshire-radhog" target="_blank" rel="noopener">Гемпширский радкабан</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>В атомшопе можно поймать продажу питомцев. Следите за расписанием <a href="https://fallout.bethesda.net/en-EU/games/fallout-76" target="_blank" rel="noopener">на сайте</a> или ожидайте инфографику.</li>
+      <li>Все питомцы, которых вы получили после обновления №56 в декабре 2024 года <strong>остаются вам доступны</strong>.</li>
+    </ul>
+  </section>
+
+  <section class="content-card" id="pets-menu">
+    <h2>Меню «Развитие питомцев»</h2>
+    <p>Позволяет:</p>
+    <ul>
+      <li>Отслеживать прогресс развития конкретного вида питомца</li>
+      <li>Просматривать награды, закрепленные за питомцем</li>
+      <li>Забирать награды при достижении определенного уровня</li>
+    </ul>
+    <p><strong>Как вызвать меню?</strong> (на ПК по умолчанию):</p>
+    <ul class="pipboy-path">
+      <li>ПРМТ ➡️ ПИТОМЦЫ ➡️ клавиша "X"</li>
+      <li>Вызвать колесо команд питомца ("G" ➡️ "E" ) и нажать клавишу "X"</li>
+    </ul>
+
+    <h2>Зачем вообще нужен питомец?</h2>
+    <ul>
+      <li><strong>Пассивные способности:</strong> открываются на 5-м и 20-м уровнях и усиливаются вплоть до 120-го уровня. Разблокированные пассивки можно свободно комбинировать между разными видами — например, поставить на собаку бонус к рыбалке от кота.</li>
+      <li><strong>Боевая эффективность:</strong> на 50, 100, 150 и 200-м уровнях питомец получает прибавку к здоровью и множитель урона (<strong>2x / 3,5x / 5,5x / 8x</strong> от базового). Все 4 вида питомцев имеют одинаковые стартовые характеристики, поэтому на 200-м уровне маленький мурлыкающий котик не уступает здоровому, как шкаф на даче у моего соседа, <strong>Когтю Смерти</strong>.</li>
+      <li><strong>Атомы:</strong> 50 атомов на 35-м уровне и 500 атомов на 180-м (итого <strong>550 атомов</strong> за вид или <strong>2 200</strong> за всех четырех).</li>
+      <li><strong>Переносимый вес:</strong> +10 (30 ур.), +20 (70 ур.) и +30 ед. (170 ур.). Бонусы не складываются и действуют только пока питомец призван.</li>
+      <li><strong>Куча косметики и титулов:</strong></li>
+    </ul>
+  </section>
+
+  <section class="content-card" id="pets-leveling">
+    <h2>Как и где быстрее всего качать питомцев?</h2>
+    <p>Речь только о легальной прокачке:</p>
+    <p><strong>Берете любого выбранного питомца и идете отстреливать врагов.</strong></p>
+    <p>Опыт питомца начисляется через накопительный буфер раз в минуту, поэтому вид и размер врага не имеют значения — хоть Дутни с Гнусами, хоть Зверожоги с Яо-гаями.</p>
+    <p>Убийство противников дает +10% к опыту питомца: 66 XP в минуту.</p>
+
+    <div class="callout callout-accent">
+      <p><strong>💤 Ежедневный бафф "Бодрость питомца"</strong></p>
+      <ul>
+        <li>Увеличивает получаемый питомцем опыт <strong>в 10 раз</strong></li>
+        <li>Обновляется после ежедневного сброса в 12:00 ET (зимой — в <strong>20:00 МСК</strong>, летом — в <strong>19:00 МСК</strong>)</li>
+        <li>Активен 4 часа</li>
+        <li><strong>Ставится на паузу</strong>, когда вы выходите в главное меню, закрываете игру или отзываете питомца обратно в C.A.M.P.</li>
+        <li>За убийства врагов падает максимальные <strong>660 XP в минуту</strong></li>
+      </ul>
+    </div>
+
+    <p>Другие активности тоже дают опыт питомцу: подойдет <strong>любое действие, которое приносит XP вашему персонажу</strong> (главное, чтобы питомец был призван):</p>
+    <ul>
+      <li>Завершение квестов, событий, Нашествий, Охот за головами, Дейли Опсов и Экспедиций.</li>
+      <li>Крафт на верстаках, готовка еды и строительство в C.A.M.P.</li>
+      <li>Рыбалка (за каждую пойманную рыбу)</li>
+      <li>Взлом замков и терминалов, обезвреживание ловушек, открытие новых локаций и т.д.</li>
+    </ul>
+
+    <p>Разница с убийством врагов <strong>минимальна</strong>: за мобов питомец получает +10% к опыту (660 XP/мин под «Бодростью»), за все остальные активности — базу (600 XP/мин под «Бодростью»). <u><strong>В Рейды питомца взять нельзя</strong></u>, поэтому там опыт не капает.</p>
+
+    <div class="link-banner">
+      🐍 <a href="https://youtu.be/aoIB_q5WkVs?si=TPH6uOAvdAbnHWQP" target="_blank" rel="noopener">ПОДРОБНЫЙ РОЛИК ПРО ОПЫТ ПЕРСОНАЖА СМОТРИМ ТУТ</a>
+    </div>
+
+    <h2>Сколько времени уйдет на прокачку?</h2>
+    <figure class="media-card ">
+  <img src="images/pets_chart.webp" alt="График сроков прокачки питомца до 200-го уровня" loading="lazy" class="zoomable" data-caption="График сроков прокачки питомца до 200-го уровня">
+  <span class="zoom-hint" aria-hidden="true">🔍 Нажмите, чтобы увеличить</span>
+  
+</figure>
+
+    <p>На вашего первого полностью прокачанного питомца<strong> (200-й уровень)</strong> уйдет <strong>~1,5–2 месяца</strong> (46–54 дня) при ежедневном фарме врагов все 4 часа под «Бодростью». До 120-го уровня (где открываются все пассивки) в таком же темпе можно дойти за <strong>15–18 дней</strong>.</p>
+    <p>Ориентировочные сроки до 200-го уровня при разном онлайне (от идеального 100% темпа до реалистичных 85%):</p>
+    <ul>
+      <li><strong>1 час в день под «Бодростью»:</strong> ~6–7 месяцев (184–216 дней)</li>
+      <li><strong>2 часа в день под «Бодростью»:</strong> ~3–3,5 месяца (92–108 дней)</li>
+      <li><strong>3 часа в день под «Бодростью»:</strong> ~2–2,5 месяца (61–72 дня)</li>
+      <li><strong>4 часа в день (полная трата «Бодрости»):</strong> ~1,5–2 месяца (46–54 дня)</li>
+    </ul>
+
+    <div class="callout callout-note">
+      Качать питомца сверх 4 часов «Бодрости» почти невыгодно: даже +4 часа дополнительного фарма без баффа ускорят прокачку до 200-го уровня всего на 4–5 дней.
+    </div>
+    <p class="muted-note">Напоминаю: расчеты взяты с PTS. На Live все может измениться.</p>
+  </section>
+
+  <section class="content-card" id="pets-passives">
+    <h2>Описание пассивных способностей:</h2>
+    <p>Одновременно можно активировать <strong>максимум 2 пассивные способности</strong>. Все добываемые питомцами ресурсы и расходники с 30-минутных таймеров падают <strong>сразу к вам в инвентарь</strong>.</p>
+
+    <div class="passive-grid">
+      <div class="passive-card">
+        <h3>🐱 Кот</h3>
+        <p>🐱 <strong>Искатель наживки:</strong> питомец находит 2 / 3 / 4 улучшенных наживки каждые 30 мин.</p>
+        <p>🐱 <strong>Большие куски:</strong> вы получаете 1 / 2 / 3 дополнительных рыбных куска за каждую выловленную рыбу</p>
+      </div>
+      <div class="passive-card">
+        <h3>🐶Собака</h3>
+        <p>🐶 <strong>Добытчик стимуляторов:</strong> питомец находит 2 разбавленных / обычных / суперстимулятора каждые 30 мин.</p>
+        <p>🐶 <strong>Охотничья ищейка:</strong> вы получаете <u><strong>один</strong></u> 1★ / 2★ / 3★ дополнительный легендарный предмет за Охоту на мелкую сошку.</p>
+      </div>
+      <div class="passive-card">
+        <h3>🐷Радкабан</h3>
+        <p>🐷 <strong>Добытчик жижи:</strong> питомец находит 1 / 2 / 3 ед. токсичной жижи каждые 30 мин.</p>
+        <p>🐷 <strong>Радгидратация:</strong> вы получаете 1 / 2 / 3 ед. радиоактивной жидкости каждые 30 мин. путешествуя с питомцем в зонах ядерного удара</p>
+      </div>
+      <div class="passive-card">
+        <h3>🦎Коготь Смерти</h3>
+        <p>🦎 <strong>Темный титан:</strong> питомец находит 1 / 2 / 3 ед. черного титана каждые 30 мин.</p>
+        <p>🦎 <strong>Легенда нашествий:</strong> вы получаете <u><strong>два</strong></u> 1★ / 2★ / 3★ дополнительных легендарных предмета за отражение нашествий с питомцем.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-card faq-section" id="pets-faq">
+    <div class="faq-header">
+      <h2>FAQ</h2>
+      <button type="button" class="faq-toggle-all" data-target="pets-faq">Раскрыть все</button>
+    </div>
+
+    <details class="faq-item">
+      <summary><strong>Прогресс качается на аккаунт или на персонажа? На один облик питомца или на весь вид?</strong></summary>
+      <div class="faq-body"><p>Уровень качается сразу на весь вид питомца (например, прокачивая бесплатную <a href="https://rueso.ru/f76-atomic-shop/008b120e-black-shepherd" target="_blank" rel="noopener">Черную овчарку</a>, вы повышаете уровень всех собак в коллекции). При этом сам прогресс привязан к конкретному персонажу, а не ко всему аккаунту.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary><strong>Можно ли будет повторно фармить 550 или 2200 атомов на удаляемых и вновь создаваемых твинках?</strong></summary>
+      <div class="faq-body"><p>На PTS фактическое начисление атомов отключено, однако как награду их можно забирать на всех пяти персонажах. Учитывая наличие различных косметических наград, предназначенных именно для аккаунта — не исключено, что разработчики предусмотрели вариант, где игроки могли начать абузить систему и фармить атомы. Точный ответ появится только после релиза на Live-серверах.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary><strong>Обязательно ли качать питомца до 200-го уровня?</strong></summary>
+      <div class="faq-body"><p>Зависит от целей: на 120-м уровне полностью открываются и прокачиваются пассивки, на 170-м — максимальный бонус к весу (+30 фунтов.), а на 180-м выдается последняя награда в 500 атомов. Добивать 200-й уровень нужно только ради максимального боевого усиления (8x урона и прибавки к здоровью).</p></div>
+    </details>
+    <details class="faq-item">
+      <summary><strong>Ломает ли питомец стелс?</strong></summary>
+      <div class="faq-body"><p>Нет, не ломает.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary><strong>Что происходит с весом после захода в Рейд?</strong></summary>
+      <div class="faq-body"><p>Питомец ничего для вас отдельно не носит, а только дает бонус к весу. Поэтому после захода в Рейд допустимый потолок свободного веса уменьшается. Будьте внимательны: если у вас до входа было (условно) 430/450 с бонусом +30 фунтов, то в пещере вы уже будете перегружены (показатель станет 430/420)</p></div>
+    </details>
+    <details class="faq-item">
+      <summary><strong>Может ли питомец умереть?</strong></summary>
+      <div class="faq-body"><p>Полностью умереть он не может. Всегда остается чуть-чуть здоровья когда питомца сбивают с ног. Питомец может сам подняться и доковылять до вас, если вы далеко и рядом нет врагов.<br>Питомца можно поднять и вылечить стимулятором или оружием со свойством "Медик".</p></div>
+    </details>
+    <details class="faq-item">
+      <summary><strong>Что с коллизией и стрельбой "сквозь" питомцев?</strong></summary>
+      <div class="faq-body"><p>Сквозь питомцев можно свободно проходить и стрелять от бедра и в режиме V.A.T.S.<br>Отключить чужих питомцев сейчас нельзя — на <a href="https://www.youtube.com/watch?v=iNND_Ff8RBQ&amp;t=729s" target="_blank" rel="noopener">прошедшей АМА-сессии</a> затронули этот вопрос: полное визуальное отключение питомцев будет ломать логику происходящего, однако разработчики планируют работать в направлении уменьшения "визуального шума" от питомцев.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary><strong>Полезен ли он в реальном бою?</strong></summary>
+      <div class="faq-body"><p>После максимальной прокачки силы питомца (до 200 лвла) боевой потенциал раскрывается на максимум: боссов с одного удара не кладет, а вот простых мобов — запросто.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary><strong>Работают ли новые пассивки в C.A.M.P.?</strong></summary>
+      <div class="faq-body"><p>Нет, пассивки работают пока питомец бегает с вами.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary><strong>Переносятся ли имена и одежда?</strong></summary>
+      <div class="faq-body"><p>Да — кастомная кличка и надетые аксессуары, которые вы задали конкретному облику питомца в C.A.M.P., сохраняются и на прогулке по Пустоши.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary><strong>Влияют ли баффы на опыт персонажа (интеллект, ланчбоксы, еда, лидеры) на прокачку питомца?</strong></summary>
+      <div class="faq-body"><p>Нет. У питомцев отдельная система с фиксированным накоплением опыта в минуту, поэтому интеллект, ланчбоксы, «бомбы из мозгов» и прочие баффы игрока на них не работают — собирать отдельный билд на опыт не нужно. Прокачку ускоряют только ежедневный бафф «Бодрость питомца» (x10) и бонус +10% за убийство врагов.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary><strong>Нужно ли питомцу самому бить врагов и засчитываются ли убийства напарников по команде?</strong></summary>
+      <div class="faq-body"><p>Питомцу не обязательно участвовать в бою — достаточно, чтобы он был призван рядом. Убийства от напарников по команде в зоне досягаемости тоже засчитываются, так как ваш персонаж получает за них общий опыт и тем самым забирает накопленный буфер питомца <em>(даёт ли убийство тиммейта без вашего попадания именно бонусные +10% или только базу 600 XP/мин — пока не подтверждено, но разница минимальна)</em>.</p></div>
+    </details>
+  </section>
+</div>
+
+      <div class="pager">
+        <div></div>
+        <button type="button" class="pager-btn next" data-goto="skyline">
+          <span class="pager-label">Следующий раздел →</span>
+          <span>🧭 Квест «Мозговой штурм» и Долина Скайлайн</span>
+        </button>
+      </div>
+    </article>
+
+    <article class="tab-panel" id="panel-skyline" data-tab="skyline">
+      
+<div class="hero-banner">
+  <img src="images/skyline_banner.webp" alt="Баннер: Квест «Мозговой штурм» и обновление Долины Скайлайн" class="zoomable" data-caption="Квест «Мозговой штурм» и обновление Долины Скайлайн">
+</div>
+
+<nav class="subnav" aria-label="Навигация по разделу">
+  <a href="#skyline-changes">Редизайн и локации</a>
+  <a href="#skyline-quest">Квест «Мозговой штурм»</a>
+  <a href="#skyline-v63z">Клинок «Улучшенный У63-Ц»</a>
+  <a href="#skyline-rewards">Награды и поиск банок</a>
+  <a href="#skyline-faq">FAQ</a>
+</nav>
+
+<div class="verbatim-source" data-src="Skyline_&_Brain.docx">
+  <header class="section-header">
+    <h1>🧭Квест «Мозговой штурм» и обновление Долины Скайлайн</h1>
+    <p class="lead">Зимнее обновление заметно преображает и дополняет юг Аппалачии: Долина Скайлайн получила масштабную переработку окружения, пять новых локаций и новую квестовую цепочку с банками с мозгами.</p>
+  </header>
+
+  <div class="callout callout-warn">
+    ❗️ <strong>ВАЖНО:</strong> Вся информация взята с тестового клиента и файлов PTS. Данные на Live-серверах, в т.ч. названия и награды, могут измениться.
+  </div>
+
+  <section class="content-card" id="skyline-changes">
+    <h2>Что изменилось в Долине Скайлайн?</h2>
+    <p>Разработчики провели крупный редизайн региона, чтобы сделать его комфортнее для исследования и подготовить к новым активностям:</p>
+    <ul>
+      <li><strong>Свет и погода:</strong> игроки давно жаловались на «вырвиглазную темень» в Долине — темноту заметно убавили, а освещение и погоду перенастроили, так что бегать по региону стало приятнее.</li>
+      <li><strong>Ландшафт и навигация:</strong> переработаны горы и склоны холмов, высажены новые деревья, проложены дополнительные тропы и дороги.</li>
+      <li><strong>Технические правки:</strong> восстановлено течение воды во множестве водоёмов, исправлены висящие в воздухе объекты, пропадающие текстуры и проблемы с навигацией NPC.</li>
+    </ul>
+
+    <h2>Новые локации и локации с заметным редизайном</h2>
+    <figure class="media-card ">
+  <img src="images/skyline_new_locations.webp" alt="Карта: 5 новых локаций в Долине Скайлайн" loading="lazy" class="zoomable" data-caption="Карта: 5 новых локаций в Долине Скайлайн">
+  <span class="zoom-hint" aria-hidden="true">🔍 Нажмите, чтобы увеличить</span>
+  
+</figure>
+    <p class="sub-label">Новые локации в Долине Скайлайн</p>
+    <p>📍На карте Долины Скайлайн появились <strong>5 новых локаций:</strong></p>
+    <ul class="pill-list">
+      <li><strong>Аванпост Мурманс-Ран</strong></li>
+      <li><strong>Блокпост Скайлайн</strong></li>
+      <li><strong>Смотровая площадка Рипрэп</strong></li>
+      <li><strong>Тоннель Мэриз-Рок</strong></li>
+      <li><strong>Уайт-Рок-Фоллс</strong></li>
+    </ul>
+
+    <figure class="media-card ">
+  <img src="images/skyline_redesign_locations.webp" alt="Карта: 6 локаций с заметным редизайном" loading="lazy" class="zoomable" data-caption="Карта: 6 локаций с заметным редизайном">
+  <span class="zoom-hint" aria-hidden="true">🔍 Нажмите, чтобы увеличить</span>
+  
+</figure>
+    <p>Также сами разработчики советуют заглянуть в 6 точек региона:</p>
+    <ul>
+      <li><strong>Три пруда</strong></li>
+      <li><strong>Арка Грайндстоун</strong> (бывший «Шлифовальный круг»)</li>
+      <li><strong>Метеостанция Хоксбилл</strong></li>
+      <li><strong>Старые шахты Криморы</strong></li>
+      <li><strong>Лагерь Рапидан</strong></li>
+      <li><strong>Особняк Дарк-Холлоу</strong></li>
+    </ul>
+
+    <div class="callout callout-warn">
+      ❗️ <strong>Важно для владельцев C.A.M.P.:</strong> из-за переработки рельефа (особенно в районе <strong>Трёх прудов</strong>) лагеря в Долине Скайлайн могут частично уйти под землю или сломаться. Если у вас там стоит любимый C.A.M.P., будьте готовы к переезду или перестройке после выхода патча.
+    </div>
+  </section>
+
+  <section class="content-card" id="skyline-quest">
+    <h2>Новый квест «Мозговой штурм»</h2>
+    <p>🧠 В Долине Скайлайн появилась новая коллекционная активность — аналог «Грязного белья» из Бернинг-Спрингс, только вместо чемоданчиков Абраксо с разведданными предстоит собирать <strong>стеклянные банки с живыми мозгами</strong>.</p>
+
+    <div class="callout callout-info">
+      👍По сути, Bethesda спустя два года вернула вырезанный в 2024-м контент Долины Скайлайн: тогда из релиза убрали личную встречу с <strong>доктором Реджиной Маркс</strong> (гуль из Убежища 63) и закрытый президентский бункер под Коричневым домом в лагере Рапидан.
+    </div>
+
+    <h3>Как начать квест?</h3>
+    <ul>
+      <li>Найдите и подберите первую банку с мозгом в открытом мире Долины Скайлайн — для быстрого старта одну можно забрать прямо в районе <strong>Торгового поста</strong> (бывший «Магазин»).</li>
+      <li>Квест «Мозговой штурм» запустится автоматически, а Пип-бой направит вас в <strong>Коричневый дом</strong> для знакомства с <strong>доктором Реджиной Маркс</strong>.</li>
+    </ul>
+
+    <h3>Как проходит сам квест</h3>
+    <ul>
+      <li>Основная сюжетная часть квеста состоит из <strong>15 этапов сдачи</strong> (от 1 до 5 банок за раз) — суммарно нужно сдать <strong>60 банок с мозгами</strong> и закрыть все диалоги с Маркс.</li>
+      <li><strong>Сразу за 1-ю сдачу</strong> вы получаете уникальное двуручное холодное оружие <strong>«Улучшенный У63-Ц»</strong> и первую голозапись.</li>
+      <li>За все 15 сдач суммарно выдаются <strong>15 лорных голозаписей</strong>, <strong>1500 крышек</strong> и <strong>4500 опыта</strong>.</li>
+      <li><strong>Финальная награда за завершение квеста (60 банок + все диалоги):</strong>
+        <ul>
+          <li><strong>Схема украшения для C.A.M.P. </strong><a href="https://rueso.ru/f76-camp/008ac85b-brain-jar" target="_blank" rel="noopener">«Мозг в банке»</a>:
+            <ul>
+              <li>Украшения ➡️ Диковинки</li>
+              <li>Можно поставить в лагере до <strong>10 штук</strong>.</li>
+            </ul>
+          </li>
+          <li><strong>1200 крышек</strong>, опыт по уровню персонажа и один случайный предмет из общего пула наград Долины Скайлайн <em>(есть сверхредкий шанс на Лесной камуфляжный комбинезон и форму/шлем Спасателя-пожарного)</em></li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class="content-card" id="skyline-v63z">
+    <h2>Новый уникальный клинок «Улучшенный У63-Ц»</h2>
+    <figure class="media-card ">
+  <img src="images/skyline_v63z_blade.webp" alt="Уникальный клинок «Улучшенный У63-Ц»" loading="lazy" class="zoomable" data-caption="Уникальный клинок «Улучшенный У63-Ц»">
+  <span class="zoom-hint" aria-hidden="true">🔍 Нажмите, чтобы увеличить</span>
+  
+</figure>
+    <p>Модифицированная версия «Цвайхендера У63» с новой для Fallout 76 системой кастомизации:</p>
+    <ul>
+      <li><strong>Как получить:</strong> выдаётся сразу после сдачи <strong>1-й банки</strong> Реджине Маркс. Отдельной схемы на крафт оружия нет — скрафтить его с нуля на верстаке нельзя.</li>
+      <li><strong>Дополнительные копии:</strong> после сбора <strong>всех 150 банок</strong> готовый клинок появляется в продаже у <strong>Ветры в Хайвей-тауне</strong> за золотые слитки.</li>
+      <li><strong>Два слота под уникальные моды:</strong> на оружие можно поставить <strong>любые два</strong> из 6 уникальных модов (открываются автоматически за испытания на 5–125 банок) и комбинировать их эффекты между собой.</li>
+      <li><strong>Передача и легендарки:</strong> сам «Улучшенный У63-Ц» <strong>можно передавать и продавать</strong>, а его легендарные эффекты — свободно менять на верстаке.<br>Передавать и продавать можно с любыми, предназначенными для клинка, установленными модами.</li>
+    </ul>
+  </section>
+
+  <section class="content-card" id="skyline-rewards">
+    <h2>Награды за квест и испытания по сбору мозгов</h2>
+    <figure class="media-card media-tall">
+  <img src="images/skyline_brain_infographic.webp" alt="Инфографика: Квест «Мозговой штурм»" loading="lazy" class="zoomable" data-caption="Инфографика: Квест «Мозговой штурм»">
+  <span class="zoom-hint" aria-hidden="true">🔍 Нажмите, чтобы увеличить</span>
+  
+</figure>
+    <p class="sub-label">Описание модификаций:</p>
+    <ul>
+      <li><strong>Статическая турбина:</strong> нанося или получая урон, вы накапливаете статический заряд. Он притягивает молнии во время атаки.</li>
+      <li><strong>Кинетический усилитель:</strong> заблокировав две атаки, вы получаете прибавку к скорости передвижения, урону и сопротивляемости.</li>
+      <li><strong>Волновой оглушитель:</strong> при критических попаданиях выпускает волну энергии, которая ошеломляет врагов.</li>
+      <li><strong>Разогнанный конденсатор:</strong> оружие и другие модификации наносят урон огнем вместо обычного.</li>
+      <li><strong>Реактивные ускорители:</strong> увеличивает урон и дальность атаки в режиме V.A.T.S.</li>
+      <li><strong>Сейсмоклинок:</strong> скорость замаха снижена, но ваши атаки наносят урон по площади.</li>
+      <li>4★ «Возмездие»: Если вас атакуют в ближнем бою, ваша следующая атака в течение 5 сек. нанесет на 50% больше урона.</li>
+    </ul>
+
+    <h2>Как и где искать эти чертовы банки?</h2>
+    <ul>
+      <li>Всего в Долине Скайлайн <strong>150 банок</strong>.</li>
+      <li>Точки спавна <strong>фиксированные</strong>.</li>
+      <li>Все 150 банок лежат <strong>в открытом мире</strong>.</li>
+      <li>Каждую банку можно подобрать <strong>один раз на персонажа</strong>.</li>
+    </ul>
+    <p class="sub-label">Легальные способы поиска:</p>
+    <div class="link-stack">
+      <div class="link-banner">📜 <a href="https://rueso.ru/f76-map?region=006923e8&amp;layers=brains-in-jars" target="_blank" rel="noopener">Карта всех мест</a></div>
+      <div class="link-banner">🎞 <a href="https://www.youtube.com/watch?v=K9BcDNyo6nQ&amp;t=42s&amp;pp=0gcJCUYIAYcqIYzv" target="_blank" rel="noopener">Полный маршрут по сбору</a></div>
+    </div>
+    <p class="muted-note">Нелегальные способы <em>(осуждаю, не будет тут нелегальных способов. Или будет... глянь в комментах. Мож там чего есть...)</em></p>
+  </section>
+
+  <section class="content-card faq-section" id="skyline-faq">
+    <div class="faq-header">
+      <h2>FAQ</h2>
+      <button type="button" class="faq-toggle-all" data-target="skyline-faq">Раскрыть все</button>
+    </div>
+
+    <details class="faq-item">
+      <summary><strong>Нужно ли проходить старый сюжет Убежища 63, чтобы начать квест?</strong></summary>
+      <div class="faq-body"><p>Нет — достаточно подобрать любую первую банку с мозгом в открытом мире Долины Скайлайн, и задание запустится само. Однако если вы прошли все квесты Долины, а также другие цепочки квестов Аппалачии, вам станут доступны отдельные ветки диалогов.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary><strong>Обязательно ли собирать все 150 банок?</strong></summary>
+      <div class="faq-body">
+        <p>Зависит от ваших хотелок:</p>
+        <ul>
+          <li><strong>1 банка</strong> — базовый <strong>«Улучшенный У63-Ц»</strong>.</li>
+          <li><strong>60 банок</strong> — завершение квеста, все 15 голозаписей и украшение для C.A.M.P. <strong>«Мозг в банке»</strong>.</li>
+          <li><strong>125 банок</strong> — все 6 уникальных модификаций для «Улучшенного У63-Ц».</li>
+          <li><strong>150 банок</strong> — схема 4★ легендарного мода <strong>«Возмездие»</strong> и доступ к покупке «Улучшенного У63-Ц» у Ветры.</li>
+        </ul>
+      </div>
+    </details>
+    <details class="faq-item">
+      <summary><strong>Можно ли копить банки и сдавать их Реджине Маркс пачкой?</strong></summary>
+      <div class="faq-body"><p>Да, можно.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary><strong>Можно ли скрафтить или передать «Улучшенный У63-Ц» другу?</strong></summary>
+      <div class="faq-body"><p>Нет, схемы на клинок в игре нет. Вы и ваш друг после разбора можете повторна купить его у Ветры в Хайвей-тауне. Передавать и продавать можно с любыми, предназначенными для клинка, установленными модами.</p></div>
+    </details>
+  </section>
+</div>
+
+      <div class="pager">
+        <button type="button" class="pager-btn" data-goto="pets">
+          <span class="pager-label">← Предыдущий раздел</span>
+          <span>🐶 Мировые питомцы</span>
+        </button>
+        <button type="button" class="pager-btn next" data-goto="headhunts">
+          <span class="pager-label">Следующий раздел →</span>
+          <span>⛷ Охоты за головами в Долине Скайлайн</span>
+        </button>
+      </div>
+    </article>
+
+    <article class="tab-panel" id="panel-headhunts" data-tab="headhunts">
+      
+<div class="hero-banner">
+  <img src="images/headhunts_banner.webp" alt="Баннер: Охоты за головами в Долине Скайлайн" class="zoomable" data-caption="Охоты за головами в Долине Скайлайн">
+</div>
+
+<nav class="subnav" aria-label="Навигация по разделу">
+  <a href="#hh-start">Где всё начинается</a>
+  <a href="#hh-types">Виды охот</a>
+  <a href="#hh-diffs">Отличия и инфографика</a>
+  <a href="#hh-faq">FAQ</a>
+</nav>
+
+<div class="verbatim-source" data-src="Head_Hunts.docx">
+  <header class="section-header">
+    <h1>⛷ Охоты за головами в Долине Скайлайн</h1>
+    <p class="lead"><strong>Знакомая "живая" активность расширяется</strong> — теперь опасных целей и контрактов хватает и на юге Аппалачии.</p>
+  </header>
+
+  <div class="callout callout-warn">
+    ❗️ <strong>ВАЖНО:</strong> Вся информация взята с тестового клиента и файлов PTS. Данные на Live-серверах, в т.ч. награды, механики и значения, могут измениться.
+  </div>
+
+  <section class="content-card" id="hh-start">
+    <h2>Где всё начинается?</h2>
+    <figure class="media-card ">
+  <img src="images/headhunts_trading_post.webp" alt="Карта: Торговый пост и Маршал Кэнтон" loading="lazy" class="zoomable" data-caption="Карта: Торговый пост и Маршал Кэнтон">
+  <span class="zoom-hint" aria-hidden="true">🔍 Нажмите, чтобы увеличить</span>
+  
+</figure>
+    <p>Новым хабом активности в регионе становится <strong>«Торговый пост»</strong> (бывший «Магазин»).</p>
+    <div class="callout callout-info">
+      🎩 Заправляет местными контрактами <strong>Маршал Кэнтон</strong> (он же Фрэнк Кэнтон) — перепрограммированный робомозг в ковбойской шляпе, который перенял <a href="https://en.wikipedia.org/wiki/Frank_M._Canton" target="_blank" rel="noopener">личность знаменитого законника Дикого Запада</a> и отслеживает опасных «гостей», понаехавших в Долину.
+    </div>
+  </section>
+
+  <section class="content-card" id="hh-types">
+    <h2>Какие виды охот доступны и как запустить?</h2>
+    <p>Как и в Бернинг-Спрингс, охоты в Долине Скайлайн делится на два формата:</p>
+
+    <div class="two-col-grid">
+      <div class="mini-card">
+        <h3>❤️ Охота на мелких сошек</h3>
+        <ul>
+          <li>Соло-активность в формате повторно запускаемых заданий.</li>
+          <li>Запускается через <strong>стопку объявлений</strong> на Торговом посту.</li>
+          <li>С убитой цели может выпасть плакат «Разыскивается» для запуска <strong>охоты на крупную цель</strong>.</li>
+          <li>Если взять с собой <strong>любого питомца</strong> с пассивкой «Охотничья ищейка», за завершение вы получите дополнительный легендарный предмет (1★ / 2★ / 3★ в зависимости от ранга пассивки).</li>
+        </ul>
+      </div>
+      <div class="mini-card">
+        <h3>❤️ Охота на крупные цели</h3>
+        <ul>
+          <li>Публичная активность для всего сервера (одновременно на сервере может идти только одна охота — или в Скайлайне, или в Бернинг-Спрингс).</li>
+          <li>Запускается через <strong>доску объявлений</strong> на Торговом посту (нужен плакат)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout callout-accent">
+      💵 Плакат можно получить за убийство мелкой сошки или приобрести у <strong>Маршала Кэнтона за 5000 крышек</strong>.
+    </div>
+  </section>
+
+  <section class="content-card" id="hh-diffs">
+    <h2>Чем охоты в Долине Скайлайн отличаются от Бернинг-Спрингс?</h2>
+    <p>Это не просто добавление старых контрактов в новый регион — разработчики заметно перетряхнули саму механику боя:</p>
+    <ul>
+      <li><strong>Новые вражеские фракции:</strong> вместо привычных однообразных рейдеров в Скайлайне вас ждут <strong>супермутанты, культисты Молерота, потерянные</strong> и другие группировки.</li>
+      <li><strong>Боссы с уникальными механиками:</strong>
+        <ul>
+          <li>босс, способный «замедлять время»;</li>
+          <li>босс, чья жизнь буквально зависит от того, живы его приспешники или нет;</li>
+          <li><em>и другие интересные личности...)</em></li>
+        </ul>
+      </li>
+    </ul>
+
+    <h2><strong>Карта локаций, группы крупных целей</strong>, <strong>испытания и награды</strong></h2>
+    <figure class="media-card media-tall">
+  <img src="images/headhunts_infographic.webp" alt="Инфографика: Охоты за головами в Долине Скайлайн — испытания, группы и карта" loading="lazy" class="zoomable" data-caption="Инфографика: Охоты за головами в Долине Скайлайн — испытания, группы и карта">
+  <span class="zoom-hint" aria-hidden="true">🔍 Нажмите, чтобы увеличить</span>
+  
+</figure>
+  </section>
+
+  <section class="content-card faq-section" id="hh-faq">
+    <div class="faq-header">
+      <h2>FAQ</h2>
+      <button type="button" class="faq-toggle-all" data-target="hh-faq">Раскрыть все</button>
+    </div>
+
+    <details class="faq-item">
+      <summary><strong>Нужно ли проходить какие-то квесты, чтобы открыть Охоты в Долине Скайлайн?</strong></summary>
+      <div class="faq-body"><p>Нет — достаточно прийти в локацию <strong>«Торговый пост»</strong>, поговорить с <strong>Маршалом Кэнтоном</strong> и сразу закупаться плакатами.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary><strong>Плакаты «Разыскивается» общие с Бернинг-Спрингс или в Долине Скайлайн свои?</strong></summary>
+      <div class="faq-body"><p>Плакаты разделены четко для каждого региона. Ваши накопленные в Бернинг-Спрингс плакаты остаются только для Бернинг-Спрингс. Плакаты в Долине Скайлайн можно заработать за убийство мелких сошек или купить у Маршала Кэнтона.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary><strong>Есть ли испытания для Охоты на мелких сошек в Долине Скайлайн, как в Бернинг-Спрингс?</strong></summary>
+      <div class="faq-body"><p>Нет, на зиму будут добавлены испытания, связанные только с Охотой на крупную цель.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary><strong>Работает ли пассивка «Охотничья ищейка» в Долине Скайлайн?</strong></summary>
+      <div class="faq-body"><p>Да — пассивка срабатывает за завершение любой Охоты на мелкую сошку, принося дополнительный легендарный предмет от 1★ до 3★.</p></div>
+    </details>
+    <details class="faq-item">
+      <summary><strong>Если я просто прилетел на чужую Охоту за головами, мне засчитают испытания?</strong></summary>
+      <div class="faq-body"><p>Убийство конкретной цели для групповых испытаний и ветку на «завершение» охот засчитают. Однако для испытаний на <strong>запуск</strong> Охоты за головами нужно именно самому повесить плакат на доску.</p></div>
+    </details>
+  </section>
+</div>
+
+      <div class="pager">
+        <button type="button" class="pager-btn" data-goto="skyline">
+          <span class="pager-label">← Предыдущий раздел</span>
+          <span>🧭 Квест «Мозговой штурм» и Долина Скайлайн</span>
+        </button>
+        <button type="button" class="pager-btn next" data-goto="seasons">
+          <span class="pager-label">Следующий раздел →</span>
+          <span>🎟 Сезоны, оружие, рыбалка и правки</span>
+        </button>
+      </div>
+    </article>
+
+    <article class="tab-panel" id="panel-seasons" data-tab="seasons">
+      
+<div class="hero-banner">
+  <img src="images/seasons_banner.webp" alt="Баннер: 27-й сезон и 2-й легаси-сезон «Город Стали»" class="zoomable" data-caption="27-й сезон «You’re S.P.E.C.I.A.L.» и 2-й легаси-сезон «Город Стали»">
+</div>
+
+<nav class="subnav" aria-label="Навигация по разделу">
+  <a href="#seasons-boards">Сезоны (27-й и Легаси)</a>
+  <a href="#seasons-weapons">Оружие и легендарки</a>
+  <a href="#seasons-fishing">Аксолотль и зимняя рыба</a>
+  <a href="#seasons-other">Прочие изменения</a>
+</nav>
+
+<div class="verbatim-source" data-src="Seasons_&_Other.docx">
+  <header class="section-header">
+    <h1>Сезоны, оружие, рыбалка и другие правки</h1>
+    <p class="lead">Под занавес — немного о 27-м сезоне и 2-м легаси-сезоне, переработке оружия и легендарок, зимней рыбалке с Золотым аксолотлем и ряде геймплейных изменениях.</p>
+  </header>
+
+  <div class="callout callout-warn">
+    ❗️ <strong>ВАЖНО:</strong> Вся информация взята с тестового клиента и файлов PTS. Данные на Live-серверах, в т.ч. состав наград и характеристики, могут измениться.
+  </div>
+
+  <section class="content-card" id="seasons-boards">
+    <h2>27-й сезон «You’re S.P.E.C.I.A.L.» и 2-й легаси-сезон «Город Стали»</h2>
+    <p>Центральной тематикой <strong>27-го сезона «You’re S.P.E.C.I.A.L.» станет «Волт-Тек»</strong></p>
+    <p class="sub-label">🎟 Награды, которые могут заинтересовать вас:</p>
+    <ul>
+      <li><strong>Наконец-то!!!</strong> <a href="https://rueso.ru/f76-atomic-shop/00931588-gold-desk-fan" target="_blank" rel="noopener">Золотой настольный вентилятор</a>! Именно его многие ждали!!!</li>
+      <li><strong>3 новых питомца:</strong> <a href="https://rueso.ru/f76-atomic-shop/00928044-vault-tec-robopaw-steel-cat" target="_blank" rel="noopener">Стальной кот Роболап от «Волт-Тек»</a>, <a href="https://rueso.ru/f76-atomic-shop/00928043-vault-tec-robopaw-steel-dog" target="_blank" rel="noopener">Стальной пёс Роболап от «Волт-Тек»</a> и <a href="https://rueso.ru/f76-atomic-shop/00924dcb-blood-eagle-radhog" target="_blank" rel="noopener">Радкабан Кровавых Орлов</a>.</li>
+      <li>Простой союзник <a href="https://rueso.ru/f76-camp/0093470b-mr-moores-bot-station" target="_blank" rel="noopener">Мистер Мур</a>: в обмен на довоенные деньги поднимет ваш показатель харизмы для торговли с НПС.</li>
+      <li><strong>Эмоции</strong>: удивительно, но именно в сезон добавили 2 новых эмоции — <a href="https://rueso.ru/f76-atomic-shop/0093158a-grenade-toss-emote" target="_blank" rel="noopener">«Бросок гранаты»</a> и <a href="https://rueso.ru/f76-atomic-shop/00931589-applause" target="_blank" rel="noopener">Аплодисменты</a>.</li>
+      <li><strong>Облики и окраски силовой брони и оружия в стиле Волт-тек, а также одежда</strong> от лучших кутюрье Западной Вирджинии (например, новый <a href="https://rueso.ru/f76-atomic-shop/0093addd-vault-tec-jetpack" target="_blank" rel="noopener">реактивный ранец «Волт-тек»</a>, чертовски эпичный облик силовой брони «<a href="https://rueso.ru/f76-atomic-shop/0091ed22-overseers-adjudicator-power-armor-paint" target="_blank" rel="noopener">Вершитель Смотрителя» </a>и <a href="https://rueso.ru/f76-atomic-shop/00932163-ash-walker-outfit" target="_blank" rel="noopener">костюм</a> с <a href="https://rueso.ru/f76-atomic-shop/00932162-ash-walker-hood-mask" target="_blank" rel="noopener">маской</a> пепельного скитальца)</li>
+      <li>Модификации для охранного прута, облики и окраски верстаков и станций «Волт-Тек» (консервный завод, химлаборатория, кухня, хозяйственный верстак, пункт обслуживания СБ), аквариум Смотрителя для крупной рыбы, шахматная витрина для пупсов и многое другое.</li>
+    </ul>
+
+    <div class="link-banner">
+      📜 <a href="https://rueso.ru/f76-atomic-shop/season/27-youre-special" target="_blank" rel="noopener">С полным списком знакомимся тут</a>
+    </div>
+
+    <h3><strong>2-й легаси-сезон — бывший </strong><a href="https://rueso.ru/f76-atomic-shop/season/10-red-rocket-across-america-presents-the-city-of-steel" target="_blank" rel="noopener">10-й сезон «Город Стали»</a></h3>
+    <p>Параллельно с 27-м сезоном возвращается выбранный голосованием игроков 10-й сезон, посвящённый Питту.</p>
+    <ul>
+      <li><strong>Как работает:</strong> пул сезонных билетов <strong>общий</strong> с 27-м сезоном — вы сами решаете, в каком порядке и куда их тратить. Главное отличие — награды легаси-сезона открываются <strong>строго по порядку</strong> и пропускать позиции нельзя.</li>
+      <li><strong>Как</strong> и в случае с первым легаси-сезоном, во втором из нового будет добавлен лишь <a href="https://rueso.ru/f76-atomic-shop/0095434f-framed-city-of-steel-wall-art" target="_blank" rel="noopener">плакат в рамке</a> за завершение сезона, два титула игрока и титул C.A.M.P.</li>
+    </ul>
+  </section>
+
+  <section class="content-card" id="seasons-weapons">
+    <h2>Оружие: легендарные свойства, моды и слух про авто-Плазмокастер</h2>
+
+    <h3>Новые и переработанные легендарные свойства</h3>
+    <ul>
+      <li><strong>4 новых 2★-мода для оружия</strong> (<em>Криолог</em>, <em>Пиротехник</em>, <em>Знахарь</em> и <em>Радзащита</em>)<strong>:</strong> Дают <strong>+30% к урону</strong> соответствующей стихии, ставятся на <strong>любое оружие</strong> и открываются автоматически, если у вас уже выучены одноимённые 2★-моды для брони.</li>
+      <li><strong>Стихийная синергия «оружие + броня»:</strong> эффекты <em>Яда</em>, <em>Горения</em> и <em>Заморозки</em> теперь можно ставить и на <strong>оружие</strong> (добавляют соответствующий тип урона). Их урон напрямую усиливается от количества совпадающих стихийных модов на вашей броне.</li>
+      <li><strong>Бафф шанса срабатывания:</strong> у <em>Яда</em>, <em>Горения</em>, <em>Электричества</em> и <em>Заморозки</em> шанс прока поднят с <strong>5% до 30%</strong>.</li>
+      <li><strong>4★ «Хладнокровие»:</strong> теперь даёт <strong>+50% урона по замороженным целям</strong> и ставится на <strong>любое оружие</strong>.</li>
+      <li><strong>2★ «Стремительность»:</strong> теперь дополнительно сокращает время зарядки у заряжаемого оружия.</li>
+      <li><strong>Единый порог 20% ХП:</strong>
+        <ul>
+          <li>1★ <strong>«Кровавость»</strong> больше не скейлится ниже 20% здоровья — максимальный бонус урона достигается ровно на 20% ХП</li>
+          <li>Уникальный миниган <strong>«Возмездие Опоры»</strong> также переведён на порог ≤20% ХП (вместо 25%).</li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>Оружейные модификации и правки</h3>
+    <ul>
+      <li><strong>Новые и переработанные моды и статы:</strong> на PTS тестировались переработки и расширения обычных модов для <strong>пулемёта .50 калибра</strong> (реворк стандартного ствола и др.), <strong>Несамовзводного револьвера</strong> (новые стволы, рукояти и ресиверы), <strong>Легкого пулемета</strong>, <strong>Гаусс-дробовика</strong>, <strong>Гаусс-пистолета, гранатомёта M79</strong>, <strong>Пистолета воителя</strong>, <strong>Электромета Теслы и Дезинтегратора чужих</strong>.</li>
+      <li><strong>Таблички протестующих:</strong> базовый урон вырос с 10 до 14, на них теперь можно ставить модификации доски и легендарные эффекты, а обычные доски получили поддержку окрасок ближнего боя <em>(сами плакаты по-прежнему спавнятся на старых точках)</em>.</li>
+    </ul>
+
+    <div class="callout callout-warn">
+      <strong>❗️ Важная оговорка разработчиков:</strong> прямо в патчноутах PTS Bethesda предупредила, что <strong>часть новых оружейных модов, требующих схем для изучения, может не попасть в зимнее обновление 72</strong> и выйдет позже.
+    </div>
+
+    <h3>Прочие правки оружия, брони и перков:</h3>
+    <ul>
+      <li>Исправлен баг с некорректным расчётом урона у оружия со смешанным уроном (вроде плазменного) при установке части модов.</li>
+      <li>Крио-урон больше не замораживает цели мгновенно. Починен баг с зависающими крио-эффектами.</li>
+      <li><strong>«Разрубатель»</strong> снова можно крафтить на верстаке (схема открывает и оружие, и окраску).</li>
+      <li>Ультрацитовые патроны для дробовика и гвоздомёта теперь корректно открываются с любым подходящим превосходным ресивером, а выученные схемы превосходных ресиверов для боевого дробовика и гвоздомёта перестали падать дублями.</li>
+      <li>
+        <figure class="media-card media-compact">
+  <img src="images/seasons_adv_mod_desc.webp" alt="Настройка «Расширенные описания модификаций»" loading="lazy" class="zoomable" data-caption="Настройка «Расширенные описания модификаций»">
+  <span class="zoom-hint" aria-hidden="true">🔍 Нажмите, чтобы увеличить</span>
+  
+</figure>
+        На верстаке (при включённом «расширенном описании модификаций») появились <strong>4 новые строки статов:</strong>
+        <ul>
+          <li><strong>Время зарядки</strong> (луки и оружие Гаусса)</li>
+          <li><strong>Бонус зарядки</strong> (луки и оружие Гаусса)</li>
+          <li><strong>Бонус критического удара</strong></li>
+          <li><strong>Бонус скрытности</strong></li>
+          <li>Настройки ➡️ Игра ➡️ Расширенные описания модификаций</li>
+        </ul>
+      </li>
+      <li>Починили журнал <em>«Пистолеты и пули 7»</em> — больше не срабатывает на оружии с прицелом.</li>
+      <li><strong>Единый порог 20% ХП:</strong>
+        <ul>
+          <li>Перк «Бешенство ботаника» больше не скейлится ниже 20% ХП (при этом на 20% бонус урона поднят с 40% до 60%, а реген ОД — с 15% до 25%);</li>
+          <li>1★ «Подкрепление» даёт максимум на ≤20% ХП (вместо 15%)</li>
+          <li>Уникальный нагрудник <strong>«Последняя крепость»</strong> — на ≤20% ХП (вместо 5%)</li>
+          <li>Аварийные протоколы срабатывают при ≤20% ХП (вместо строго &lt;20%).</li>
+        </ul>
+      </li>
+      <li><strong>Шанс уклонения:</strong> введён жёсткий кап в <strong>95%</strong>.</li>
+    </ul>
+
+    <div class="callout callout-warn">
+      <p><strong>❗️Про «автоматический Плазмокастер/Плазмомет» — не спешите вестись на хайп</strong></p>
+      <p>В конце октября – начале ноября на YouTube и среди тестеров снова начали разносить молву про «автоматический ресивер для Плазмомета». На деле ситуация куда прозаичнее:</p>
+      <ul>
+        <li>Автоматический ресивер и ресивер дробовика для Плазмомета лежат в файлах и на PTS ещё с конца 2025 года, а летом 2026-го даже засветились в списке модов с припиской «найти схему» — после чего Bethesda пояснила, что отложила их на будущее обновление (под отдельную награду).</li>
+        <li>В официальных патчноутах PTS к зимнему обновлению 72 эти моды <strong>не заявлены</strong>, а с учётом прямого предупреждения разработчиков про отложенные моды со схемами <strong>никаких гарантий выхода фулл-авто Плазмокастера 1 декабря нет</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="content-card" id="seasons-fishing">
+    <h2>Золотой аксолотль и зимняя рыба</h2>
+
+    <h3>🟡 Золотой аксолотль</h3>
+    <p>Долгое время Золотой аксолотль оставался на уровне тонких спойлеров — разработчики несколько раз подмигивали игрокам в постах и роликах фразами про «редкого сверкающего золотого аксолотля, которого замечали то тут, то там». Теперь его официально добавили в игру, и на PTS он уже реально ловится.</p>
+    <ul>
+      <li><strong>Где и как ловится:</strong> отдельного постоянного региона у него нет — по данным файлов, Золотой аксолотль <strong>подменяет обычного ежемесячного аксолотля с некоторым шансом</strong>. То есть ловить его нужно в тех же двух регионах, где в текущем месяце водится актуальный аксолотль, на улучшенную/превосходную наживку (лучше в дождливую или ядерную погоду).</li>
+      <li><strong>Живой тест с PTS:</strong> при ловле в ноябре в Клюквенном болоте (один из регионов ноябрьского пёстрого аксолотля) на <strong>улучшенную наживку</strong> при сменяющейся погоде на одну поимку ушло <strong>259 штук наживки</strong>. Однако, учитывая двойной рандом, фарм может затянуться.</li>
+      <li><strong>Что с ним делать:</strong>
+        <ul>
+          <li>Посадить плескаться в <a href="https://rueso.ru/f76-atomic-shop/0085b5fb-axolotl-aquarium-display-case" target="_blank" rel="noopener">аквариум</a>, который вы купили (купили же?)</li>
+          <li>Повесить на витрину в C.A.M.P. как редчайший трофей.</li>
+          <li><em>А еще... можно попробовать его на вкус...</em></li>
+        </ul>
+      </li>
+    </ul>
+
+    <h3>Зимняя сезонная рыба</h3>
+    <div class="callout callout-info">
+      ❗️<strong>Ловить пока рано</strong>: по зимней рыбоньке будет отдельный пост с графикой ближе к ее появлению в водах Аппалачии, а именно к <strong>22 декабря 2026 года</strong>.
+    </div>
+    <p>А сейчас коротко:</p>
+    <ul>
+      <li><strong>Болотный чукучан: </strong>средняя зимняя рыба. Ловится в Лесу, Диком рубеже и Шлаковой бездне.</li>
+      <li><strong>Фастенфиш:</strong>
+        <ul>
+          <li>Новая зимняя местная легенда</li>
+          <li>Ловится в <strong>Гельвеции</strong></li>
+          <li>Разделывается на <strong>10 стейков из зимней рыбы</strong>, а при первой поимке открывает рецепт «Рыбный соус» (даёт <strong>+5 ОД (AP) за убийство</strong> и 20 ХП)</li>
+        </ul>
+      </li>
+      <li><strong>Новые зимние испытания рыбалки:</strong>
+        <ul>
+          <li>Поймать 1 зимнюю рыбу ➡️ <strong>Титул C.A.M.P.: «Уютная»</strong></li>
+          <li>Поймать 15 зимних рыб ➡️ <strong>Титул игрока: «Морозный»</strong></li>
+          <li>Поймать легендарного «Фастенфиша» ➡️ <strong>Рецепт: зимний рыбный соус</strong></li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <section class="content-card" id="seasons-other">
+    <h2>Прочие изменения зимнего обновления</h2>
+    <ul>
+      <li><strong>Коробочные моды для плазмы Анклава:</strong> помимо общего снижения веса (с 1 до 0,25), изменился разбор — теперь они дают <strong>сталь</strong> вместо <strong>стекловолокна</strong>.</li>
+      <li><strong>Новые товары за золотые слитки:</strong>
+        <ul>
+          <li><strong>У Сэмюэла в Опоре:</strong> «Жуткий колодец сектантов» — <strong>1250 слитков</strong> (репутация не нужна) и «Алтарь с костями» (<em>Altar of Bones</em>) — <strong>1250 слитков</strong> (репутация «Союзник»).</li>
+          <li><strong>У Ветры в Хайвей-тауне:</strong> новые модификации для <strong>Криолятора</strong> из 26-го сезона.</li>
+        </ul>
+      </li>
+      <li><strong>Коробки с пупсами:</strong> дневной лимит покупки за марки у Джузеппе увеличен с <strong>6 до 15</strong>.</li>
+      <li><strong>Защита от случайного разбора:</strong> в настройках появилась опция подтверждения перед разбором уникальных предметов (никакой разницы с обычными легендарками)</li>
+      <li><strong>Другие мелочи:</strong>
+        <ul>
+          <li>Рюкзак автоматически скрывается, когда персонаж садится в мебель;</li>
+          <li>Жетоны мистера Пушистика перестали быть безлимитным предметом в категории «Разное» и стали полноценной валютой с лимитом в 1000 штук в категории «Коллекции»;</li>
+          <li>Медозвери наконец дропают правильное маточное молочко (сломанная версия удалена из игры).</li>
+        </ul>
+      </li>
+      <li><strong>Личный терминал:</strong>
+        <ul>
+          <li>Добавлены счётчики съеденных «идеально сохранившихся пирогов», жетонов мистера Пушистика, завершённых Нашествий, а также убийств кошек, светлячков и совят;</li>
+          <li>Починили накрутку счётчиков болезней и мутаций при каждом входе.</li>
+        </ul>
+      </li>
+      <li><strong>Новые дейлики и виклики:</strong> добавлена большая пачка ежедневных и еженедельных испытаний под Мировых питомцев (отдать команды, нанести урон/убить врага питомцем, пройти пешком, полечить питомца, закрыть Фастнахт / Праздничных горелых / Равноденствие Молерота с питомцем), а также новые обычные задания (убийства под жвачкой, курицы/молотильщики, соль/перец, сахар/специи, игрушки, запуск ядерной ракеты и т.д.).</li>
+    </ul>
+
+    <div class="callout callout-warn">
+      <p><strong>❗️ Не перепутайте с весенним патчем!</strong></p>
+      <p>Осенью на PTS обкатывали новую около-эндгейм-активность «Логова» (в файлах уже имеются испытания на босса <strong>Бродягу</strong> с 4★-легендарками и титулами), ящик за закрытие Рейда и переработку бонуса комплекта силовой брони <strong>Hellcat</strong>. <strong>«Логова»</strong> официально запланированы только на <strong>весну 2027 года</strong>, и правки по силовой Hellcat с ящиком за Рейд, скорее всего, выйдут вместе с ними.</p>
+    </div>
+  </section>
+</div>
+
+      <div class="pager">
+        <button type="button" class="pager-btn" data-goto="headhunts">
+          <span class="pager-label">← Предыдущий раздел</span>
+          <span>⛷ Охоты за головами в Долине Скайлайн</span>
+        </button>
+        <div></div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    Atomic Hut · Подготовлено по материалам тестового сервера (PTS) Fallout 76
+  </footer>
+
+  <!-- Lightbox for maps, charts & infographics -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+    <div class="lightbox-toolbar">
+      <button type="button" class="lb-btn" id="lb-zoom">🔍 100% размер</button>
+      <button type="button" class="lb-btn" id="lb-close">✕ Закрыть</button>
+    </div>
+    <div class="lightbox-scroll" id="lb-scroll">
+      <img id="lb-img" src="" alt="">
+    </div>
+    <div class="lightbox-caption" id="lb-caption"></div>
+  </div>
+
+  <button type="button" class="to-top" id="to-top" aria-label="Наверх">↑</button>
+
+  <script>
+    (function () {
+      const tabs = ['pets', 'skyline', 'headhunts', 'seasons'];
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.tab-panel');
+
+      function activateTab(tabName, updateHash, scrollTop) {
+        if (!tabs.includes(tabName)) tabName = 'pets';
+        document.body.setAttribute('data-theme', tabName);
+        tabBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabName));
+        panels.forEach(p => p.classList.toggle('active', p.dataset.tab === tabName));
+        if (updateHash) {
+          history.replaceState(null, '', '#' + tabName);
+        }
+        if (scrollTop) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function resolveFromHash() {
+        const raw = (location.hash || '').replace('#', '').trim();
+        if (!raw) { activateTab('pets', false, false); return; }
+        if (tabs.includes(raw)) {
+          activateTab(raw, false, false);
+          return;
+        }
+        // If hash points to an inner anchor like #pets-faq, activate its parent panel first
+        const target = document.getElementById(raw);
+        if (target) {
+          const parentPanel = target.closest('.tab-panel');
+          if (parentPanel) {
+            activateTab(parentPanel.dataset.tab, false, false);
+            setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 60);
+            return;
+          }
+        }
+        activateTab('pets', false, false);
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => activateTab(btn.dataset.tab, true, true));
+      });
+
+      document.querySelectorAll('[data-goto]').forEach(btn => {
+        btn.addEventListener('click', () => activateTab(btn.dataset.goto, true, true));
+      });
+
+      window.addEventListener('hashchange', resolveFromHash);
+      resolveFromHash();
+
+      // FAQ Expand/Collapse All
+      document.querySelectorAll('.faq-toggle-all').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const section = document.getElementById(btn.dataset.target);
+          if (!section) return;
+          const items = Array.from(section.querySelectorAll('details.faq-item'));
+          const shouldOpen = items.some(d => !d.open);
+          items.forEach(d => d.open = shouldOpen);
+          btn.textContent = shouldOpen ? 'Свернуть все' : 'Раскрыть все';
+        });
+      });
+
+      // Lightbox
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbCap = document.getElementById('lb-caption');
+      const lbScroll = document.getElementById('lb-scroll');
+      const lbZoomBtn = document.getElementById('lb-zoom');
+      const lbCloseBtn = document.getElementById('lb-close');
+
+      function setZoom(zoomed) {
+        lbScroll.classList.toggle('zoomed', zoomed);
+        lbZoomBtn.textContent = zoomed ? '🗗 По экрану' : '🔍 100% размер';
+      }
+
+      function openLightbox(img) {
+        lbImg.src = img.src;
+        lbImg.alt = img.alt || '';
+        lbCap.textContent = img.dataset.caption || img.alt || '';
+        setZoom(false);
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        lb.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('img.zoomable').forEach(img => {
+        img.addEventListener('click', () => openLightbox(img));
+      });
+
+      lbZoomBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setZoom(!lbScroll.classList.contains('zoomed'));
+      });
+      lbImg.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setZoom(!lbScroll.classList.contains('zoomed'));
+      });
+      lbCloseBtn.addEventListener('click', closeLightbox);
+      lb.addEventListener('click', (e) => {
+        if (e.target === lb || e.target === lbScroll) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lb.classList.contains('open')) closeLightbox();
+      });
+
+      // Back to top button
+      const toTop = document.getElementById('to-top');
+      window.addEventListener('scroll', () => {
+        toTop.classList.toggle('show', window.scrollY > 500);
+      }, { passive: true });
+      toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    })();
+  </script>
+</body>
+</html>
