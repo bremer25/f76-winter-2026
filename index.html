@@ -9,6 +9,7 @@
   <meta property="og:title" content="Fallout 76 — Зимнее обновление 2026 | Полный разбор PTS">
   <meta property="og:description" content="Мировые питомцы, Долина Скайлайн и квест «Мозговой штурм», Охоты за головами, 27-й и 2-й легаси-сезоны, оружие, Золотой аксолотль и FAQ.">
   <meta property="og:image" content="images/pets_banner.webp">
+  <link rel="icon" type="image/svg+xml" href="images/vault.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
@@ -815,6 +816,102 @@
         grid-template-columns: 1fr;
       }
     }
+
+    /* Custom inline emojis (SVG + animated WebM) */
+    .custom-emoji {
+      display: inline-block;
+      height: 1.32em;
+      width: auto;
+      vertical-align: -0.24em;
+      margin-right: 0.16em;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .custom-emoji.emoji-anim {
+      height: 1.38em;
+      vertical-align: -0.26em;
+    }
+    .custom-emoji.emoji-cmd {
+      height: 1.55em;
+      vertical-align: -0.34em;
+      margin-right: 0.2em;
+    }
+    .custom-emoji.emoji-passive {
+      height: 1.65em;
+      vertical-align: -0.38em;
+      margin-right: 0.25em;
+    }
+    .custom-emoji.emoji-arrow {
+      height: 1.22em;
+      vertical-align: -0.2em;
+      margin: 0 0.22em;
+    }
+    .custom-emoji.emoji-yt {
+      height: 1.12em;
+      vertical-align: -0.16em;
+      margin-right: 0.22em;
+    }
+    h1 .custom-emoji {
+      height: 1.24em;
+      vertical-align: -0.2em;
+      margin-right: 0.22em;
+    }
+    .tab-btn .custom-emoji {
+      height: 1.35em;
+      vertical-align: middle;
+      margin-right: 0;
+    }
+    .pager-btn .custom-emoji {
+      height: 1.28em;
+      vertical-align: -0.22em;
+      margin-right: 0.18em;
+    }
+    .link-banner .custom-emoji {
+      height: 1.35em;
+      vertical-align: middle;
+      margin-right: 0.12em;
+    }
+    .pill-list .custom-emoji {
+      height: 1.38em;
+      vertical-align: -0.26em;
+      margin-right: 0.22em;
+    }
+
+    /* Numbered badges for Head Hunts formats (1 & 2) */
+    .num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5em;
+      height: 1.5em;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #f3c456, var(--accent));
+      color: #101216;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.9em;
+      font-weight: 700;
+      line-height: 1;
+      vertical-align: 0.04em;
+      margin-right: 0.35em;
+      box-shadow: 0 2px 8px var(--accent-glow);
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      display: block;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.55));
+    }
+    .media-card.media-strip {
+      max-width: 680px;
+      margin: 0 0 14px;
+      border-radius: 8px;
+    }
+    .media-strip .zoom-hint { display: none; }
   </style>
 </head>
 <body data-theme="pets">
@@ -822,11 +919,8 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-mark">76</div>
-        <div>
-          <div class="brand-title">Fallout 76 · Зимнее обновление</div>
-          <div class="brand-sub">Atomic Hut — полный обзор обновления с PTS</div>
-        </div>
+        <img class="brand-logo" src="images/vault.svg" alt="Fallout 76">
+        <div class="brand-title">Fallout 76 · Зимнее обновление</div>
       </div>
       <div class="status-badges">
         <span class="badge badge-pts"><span>PTS</span></span>
@@ -838,16 +932,16 @@
   <nav class="tabs-bar" aria-label="Разделы обновления">
     <div class="tabs-inner">
       <button type="button" class="tab-btn active" data-tab="pets">
-        <span class="tab-num">1</span> 🐶 Питомцы
+        <span class="tab-num">1</span> <video class="custom-emoji emoji-anim" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/dog_first.webm" type="video/webm"></video> Питомцы
       </button>
       <button type="button" class="tab-btn" data-tab="skyline">
-        <span class="tab-num">2</span> 🧭 Скайлайн и квест
+        <span class="tab-num">2</span> <video class="custom-emoji emoji-anim" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/skyline.webm" type="video/webm"></video> Скайлайн и квест
       </button>
       <button type="button" class="tab-btn" data-tab="headhunts">
-        <span class="tab-num">3</span> ⛷ Охоты за головами
+        <span class="tab-num">3</span> <video class="custom-emoji emoji-anim" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/headhunts.webm" type="video/webm"></video> Охоты за головами
       </button>
       <button type="button" class="tab-btn" data-tab="seasons">
-        <span class="tab-num">4</span> 🎟 Сезоны и правки
+        <span class="tab-num">4</span> <img class="custom-emoji" src="images/emojis/season.svg" alt="" aria-hidden="true"> Сезоны и правки
       </button>
     </div>
   </nav>
@@ -870,12 +964,12 @@
 
 <div class="verbatim-source" data-src="Pets.docx">
   <header class="section-header">
-    <h1>🐶 Мировые питомцы</h1>
+    <h1><video class="custom-emoji emoji-anim" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/dog_first.webm" type="video/webm"></video> Мировые питомцы</h1>
     <p class="lead">Пора взять свою довольную свининку, пёселя, котейку или когтика и хорошенько их выгулять.</p>
   </header>
 
   <div class="callout callout-warn">
-    <strong>❗️ВАЖНО: Вся информация была взята с тестового клиента и файлов PTS. Данные на Live-серверах, в т.ч. значения могут измениться.</strong>
+    <strong><video class="custom-emoji emoji-anim" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/warn.webm" type="video/webm"></video>ВАЖНО: Вся информация была взята с тестового клиента и файлов PTS. Данные на Live-серверах, в т.ч. значения могут измениться.</strong>
   </div>
 
   <section class="content-card" id="pets-controls">
@@ -896,10 +990,10 @@
 
     <p class="sub-label">Управление питомцем разделено на команды:</p>
     <div class="command-grid">
-      <div class="command-item">➡️ — <strong>Следовать</strong> (питомец бежит за вами)</div>
-      <div class="command-item">⬇️ — <strong>Ждать</strong> (питомец остается на месте)</div>
-      <div class="command-item">🛡 — <strong>Защищать</strong> (питомец дает отпор тем, кто нападает на вас)</div>
-      <div class="command-item">🗡 — <strong>Атаковать</strong> (питомец сам нападает на врагов, когда это возможно)</div>
+      <div class="command-item"><video class="custom-emoji emoji-anim emoji-cmd" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/pet_follow.webm" type="video/webm"></video> — <strong>Следовать</strong> (питомец бежит за вами)</div>
+      <div class="command-item"><video class="custom-emoji emoji-anim emoji-cmd" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/pet_stay.webm" type="video/webm"></video> — <strong>Ждать</strong> (питомец остается на месте)</div>
+      <div class="command-item"><video class="custom-emoji emoji-anim emoji-cmd" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/pets_defend.webm" type="video/webm"></video> — <strong>Защищать</strong> (питомец дает отпор тем, кто нападает на вас)</div>
+      <div class="command-item"><video class="custom-emoji emoji-anim emoji-cmd" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/pet_attack.webm" type="video/webm"></video> — <strong>Атаковать</strong> (питомец сам нападает на врагов, когда это возможно)</div>
     </div>
 
     <p class="sub-label">Как вызвать колесо команд (на ПК):</p>
@@ -909,18 +1003,22 @@
     </ul>
 
     <div class="callout callout-note">
-      💀 Метками можно отправлять питомца к точке или на противника. Поддерживается постановка меток в режиме V.A.T.S.
+      <img class="custom-emoji" src="images/emojis/skull.svg" alt="" aria-hidden="true"> Метками можно отправлять питомца к точке или на противника. Поддерживается постановка меток в режиме V.A.T.S.
     </div>
   </section>
 
   <section class="content-card" id="pets-types">
     <h2>Какие питомцы есть в игре?</h2>
+    <figure class="media-card ">
+  <img src="images/pets_4.webp" alt="Четыре вида питомцев в Fallout 76" loading="lazy" class="zoomable" data-caption="Четыре вида питомцев в Fallout 76">
+  <span class="zoom-hint" aria-hidden="true">🔍 Нажмите, чтобы увеличить</span>
+</figure>
     <p>На зиму 2026 года всем игрокам доступны 4 вида питомцев:</p>
     <ul class="pill-list">
-      <li><strong>🐱 Кошка</strong></li>
-      <li><strong>🐶Собака</strong></li>
-      <li><strong>🐷 Радкабан</strong></li>
-      <li><strong>🦎 Коготь смерти</strong></li>
+      <li><strong><img class="custom-emoji" src="images/emojis/cat.svg" alt="" aria-hidden="true"> Кошка</strong></li>
+      <li><strong><img class="custom-emoji" src="images/emojis/dog.svg" alt="" aria-hidden="true">Собака</strong></li>
+      <li><strong><img class="custom-emoji" src="images/emojis/radhog.svg" alt="" aria-hidden="true"> Радкабан</strong></li>
+      <li><strong><img class="custom-emoji" src="images/emojis/deathclaw.svg" alt="" aria-hidden="true"> Коготь смерти</strong></li>
     </ul>
     <ul>
       <li>У каждого вида может быть доступен определенный питомец с уникальной окраской или обликом.</li>
@@ -932,19 +1030,24 @@
       <li>‼️<strong>Бесплатно:</strong> В день выхода обновления все игроки бесплатно могут забрать <a href="https://rueso.ru/f76-atomic-shop/008b120e-black-shepherd" target="_blank" rel="noopener">Черную овчарку</a> в атомшопе (будьте внимательны - акция, скорее всего, будет временной).</li>
       <li><u><strong>В 27 сезоне</strong></u> игрокам за билеты сезона будут доступны:
         <ul>
-          <li>🐱 <a href="https://rueso.ru/f76-atomic-shop/00928044-vault-tec-robopaw-steel-cat" target="_blank" rel="noopener">Стальной кот Роболап от "Волт-Тек"</a></li>
-          <li>🐶<a href="https://rueso.ru/f76-atomic-shop/00928043-vault-tec-robopaw-steel-dog" target="_blank" rel="noopener">Стальной пес Роболап от "Волт-Тек"</a></li>
-          <li>🐷 <a href="https://rueso.ru/f76-atomic-shop/00924dcb-blood-eagle-radhog" target="_blank" rel="noopener">Радкабан Кровавых Орлов</a></li>
+          <li><img class="custom-emoji" src="images/emojis/cat.svg" alt="" aria-hidden="true"> <a href="https://rueso.ru/f76-atomic-shop/00928044-vault-tec-robopaw-steel-cat" target="_blank" rel="noopener">Стальной кот Роболап от "Волт-Тек"</a></li>
+          <li><img class="custom-emoji" src="images/emojis/dog.svg" alt="" aria-hidden="true"><a href="https://rueso.ru/f76-atomic-shop/00928043-vault-tec-robopaw-steel-dog" target="_blank" rel="noopener">Стальной пес Роболап от "Волт-Тек"</a></li>
+          <li><img class="custom-emoji" src="images/emojis/radhog.svg" alt="" aria-hidden="true"> <a href="https://rueso.ru/f76-atomic-shop/00924dcb-blood-eagle-radhog" target="_blank" rel="noopener">Радкабан Кровавых Орлов</a></li>
         </ul>
       </li>
       <li>В магазинах Steam, Xbox, PlayStation и других магазинах цифровых товаров будут доступны:
         <ul>
-          <li>🦎 Deathclaw Pet Bundle (в набор включен <a href="https://rueso.ru/f76-atomic-shop/008a52b4-deathclaw" target="_blank" rel="noopener">Коготь Смерти</a>)</li>
+          <li><img class="custom-emoji" src="images/emojis/deathclaw.svg" alt="" aria-hidden="true"> Deathclaw Pet Bundle (в набор включен <a href="https://rueso.ru/f76-atomic-shop/008a52b4-deathclaw" target="_blank" rel="noopener">Коготь Смерти</a>)
+            <figure class="media-card ">
+  <img src="images/pets_new_bundle.webp" alt="Набор Pet Trainer Bundle" loading="lazy" class="zoomable" data-caption="Набор Pet Trainer Bundle">
+  <span class="zoom-hint" aria-hidden="true">🔍 Нажмите, чтобы увеличить</span>
+</figure>
+          </li>
           <li>Pet Trainer Bundle. В набор включены:
             <ul>
-              <li>🐱 <a href="https://rueso.ru/f76-atomic-shop/0090abc2-siamese-cat" target="_blank" rel="noopener">Сиамская кошка</a></li>
-              <li>🐶 <a href="https://rueso.ru/f76-atomic-shop/0090abc3-plott-hound" target="_blank" rel="noopener">Плоттхаунд</a></li>
-              <li>🐷 <a href="https://rueso.ru/f76-atomic-shop/0090abc4-hampshire-radhog" target="_blank" rel="noopener">Гемпширский радкабан</a></li>
+              <li><img class="custom-emoji" src="images/emojis/cat.svg" alt="" aria-hidden="true"> <a href="https://rueso.ru/f76-atomic-shop/0090abc2-siamese-cat" target="_blank" rel="noopener">Сиамская кошка</a></li>
+              <li><img class="custom-emoji" src="images/emojis/dog.svg" alt="" aria-hidden="true"> <a href="https://rueso.ru/f76-atomic-shop/0090abc3-plott-hound" target="_blank" rel="noopener">Плоттхаунд</a></li>
+              <li><img class="custom-emoji" src="images/emojis/radhog.svg" alt="" aria-hidden="true"> <a href="https://rueso.ru/f76-atomic-shop/0090abc4-hampshire-radhog" target="_blank" rel="noopener">Гемпширский радкабан</a></li>
             </ul>
           </li>
         </ul>
@@ -956,6 +1059,10 @@
 
   <section class="content-card" id="pets-menu">
     <h2>Меню «Развитие питомцев»</h2>
+    <figure class="media-card ">
+  <img src="images/pets_menu_up.webp" alt="Меню «Развитие питомцев»" loading="lazy" class="zoomable" data-caption="Меню «Развитие питомцев»">
+  <span class="zoom-hint" aria-hidden="true">🔍 Нажмите, чтобы увеличить</span>
+</figure>
     <p>Позволяет:</p>
     <ul>
       <li>Отслеживать прогресс развития конкретного вида питомца</li>
@@ -976,6 +1083,10 @@
       <li><strong>Переносимый вес:</strong> +10 (30 ур.), +20 (70 ур.) и +30 ед. (170 ур.). Бонусы не складываются и действуют только пока питомец призван.</li>
       <li><strong>Куча косметики и титулов:</strong></li>
     </ul>
+    <figure class="media-card media-tall">
+  <img src="images/pets_rewards.webp" alt="Основные награды за развитие питомцев" loading="lazy" class="zoomable" data-caption="Основные награды за развитие питомцев">
+  <span class="zoom-hint" aria-hidden="true">🔍 Нажмите, чтобы увеличить</span>
+</figure>
   </section>
 
   <section class="content-card" id="pets-leveling">
@@ -986,7 +1097,11 @@
     <p>Убийство противников дает +10% к опыту питомца: 66 XP в минуту.</p>
 
     <div class="callout callout-accent">
-      <p><strong>💤 Ежедневный бафф "Бодрость питомца"</strong></p>
+      <figure class="media-card media-strip">
+  <img src="images/pets_buff.webp" alt="Ежедневный бафф «Бодрость питомца»" loading="lazy" class="zoomable" data-caption="Ежедневный бафф «Бодрость питомца»">
+  <span class="zoom-hint" aria-hidden="true">🔍 Нажмите, чтобы увеличить</span>
+</figure>
+      <p><strong><img class="custom-emoji" src="images/emojis/pet_buff.svg" alt="" aria-hidden="true"> Ежедневный бафф "Бодрость питомца"</strong></p>
       <ul>
         <li>Увеличивает получаемый питомцем опыт <strong>в 10 раз</strong></li>
         <li>Обновляется после ежедневного сброса в 12:00 ET (зимой — в <strong>20:00 МСК</strong>, летом — в <strong>19:00 МСК</strong>)</li>
@@ -1038,24 +1153,24 @@
 
     <div class="passive-grid">
       <div class="passive-card">
-        <h3>🐱 Кот</h3>
-        <p>🐱 <strong>Искатель наживки:</strong> питомец находит 2 / 3 / 4 улучшенных наживки каждые 30 мин.</p>
-        <p>🐱 <strong>Большие куски:</strong> вы получаете 1 / 2 / 3 дополнительных рыбных куска за каждую выловленную рыбу</p>
+        <h3><img class="custom-emoji" src="images/emojis/cat.svg" alt="" aria-hidden="true"> Кот</h3>
+        <p><img class="custom-emoji emoji-passive" src="images/emojis/cat_bait.svg" alt="" aria-hidden="true"> <strong>Искатель наживки:</strong> питомец находит 2 / 3 / 4 улучшенных наживки каждые 30 мин.</p>
+        <p><img class="custom-emoji emoji-passive" src="images/emojis/cat_fish.svg" alt="" aria-hidden="true"> <strong>Большие куски:</strong> вы получаете 1 / 2 / 3 дополнительных рыбных куска за каждую выловленную рыбу</p>
       </div>
       <div class="passive-card">
-        <h3>🐶Собака</h3>
-        <p>🐶 <strong>Добытчик стимуляторов:</strong> питомец находит 2 разбавленных / обычных / суперстимулятора каждые 30 мин.</p>
-        <p>🐶 <strong>Охотничья ищейка:</strong> вы получаете <u><strong>один</strong></u> 1★ / 2★ / 3★ дополнительный легендарный предмет за Охоту на мелкую сошку.</p>
+        <h3><img class="custom-emoji" src="images/emojis/dog.svg" alt="" aria-hidden="true">Собака</h3>
+        <p><img class="custom-emoji emoji-passive" src="images/emojis/dog_stimpak.svg" alt="" aria-hidden="true"> <strong>Добытчик стимуляторов:</strong> питомец находит 2 разбавленных / обычных / суперстимулятора каждые 30 мин.</p>
+        <p><img class="custom-emoji emoji-passive" src="images/emojis/dog_head_hunt.svg" alt="" aria-hidden="true"> <strong>Охотничья ищейка:</strong> вы получаете <u><strong>один</strong></u> 1★ / 2★ / 3★ дополнительный легендарный предмет за Охоту на мелкую сошку.</p>
       </div>
       <div class="passive-card">
-        <h3>🐷Радкабан</h3>
-        <p>🐷 <strong>Добытчик жижи:</strong> питомец находит 1 / 2 / 3 ед. токсичной жижи каждые 30 мин.</p>
-        <p>🐷 <strong>Радгидратация:</strong> вы получаете 1 / 2 / 3 ед. радиоактивной жидкости каждые 30 мин. путешествуя с питомцем в зонах ядерного удара</p>
+        <h3><img class="custom-emoji" src="images/emojis/radhog.svg" alt="" aria-hidden="true">Радкабан</h3>
+        <p><img class="custom-emoji emoji-passive" src="images/emojis/hog_Goo_Getter.svg" alt="" aria-hidden="true"> <strong>Добытчик жижи:</strong> питомец находит 1 / 2 / 3 ед. токсичной жижи каждые 30 мин.</p>
+        <p><img class="custom-emoji emoji-passive" src="images/emojis/hog_Rad_Dration.svg" alt="" aria-hidden="true"> <strong>Радгидратация:</strong> вы получаете 1 / 2 / 3 ед. радиоактивной жидкости каждые 30 мин. путешествуя с питомцем в зонах ядерного удара</p>
       </div>
       <div class="passive-card">
-        <h3>🦎Коготь Смерти</h3>
-        <p>🦎 <strong>Темный титан:</strong> питомец находит 1 / 2 / 3 ед. черного титана каждые 30 мин.</p>
-        <p>🦎 <strong>Легенда нашествий:</strong> вы получаете <u><strong>два</strong></u> 1★ / 2★ / 3★ дополнительных легендарных предмета за отражение нашествий с питомцем.</p>
+        <h3><img class="custom-emoji" src="images/emojis/deathclaw.svg" alt="" aria-hidden="true">Коготь Смерти</h3>
+        <p><img class="custom-emoji emoji-passive" src="images/emojis/deathclaw_titan.svg" alt="" aria-hidden="true"> <strong>Темный титан:</strong> питомец находит 1 / 2 / 3 ед. черного титана каждые 30 мин.</p>
+        <p><img class="custom-emoji emoji-passive" src="images/emojis/deathclaw_infestations.svg" alt="" aria-hidden="true"> <strong>Легенда нашествий:</strong> вы получаете <u><strong>два</strong></u> 1★ / 2★ / 3★ дополнительных легендарных предмета за отражение нашествий с питомцем.</p>
       </div>
     </div>
   </section>
@@ -1121,7 +1236,7 @@
         <div></div>
         <button type="button" class="pager-btn next" data-goto="skyline">
           <span class="pager-label">Следующий раздел →</span>
-          <span>🧭 Квест «Мозговой штурм» и Долина Скайлайн</span>
+          <span><video class="custom-emoji emoji-anim" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/skyline.webm" type="video/webm"></video> Квест «Мозговой штурм» и Долина Скайлайн</span>
         </button>
       </div>
     </article>
@@ -1142,12 +1257,12 @@
 
 <div class="verbatim-source" data-src="Skyline_&_Brain.docx">
   <header class="section-header">
-    <h1>🧭Квест «Мозговой штурм» и обновление Долины Скайлайн</h1>
+    <h1><video class="custom-emoji emoji-anim" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/skyline.webm" type="video/webm"></video> Квест «Мозговой штурм» и обновление Долины Скайлайн</h1>
     <p class="lead">Зимнее обновление заметно преображает и дополняет юг Аппалачии: Долина Скайлайн получила масштабную переработку окружения, пять новых локаций и новую квестовую цепочку с банками с мозгами.</p>
   </header>
 
   <div class="callout callout-warn">
-    ❗️ <strong>ВАЖНО:</strong> Вся информация взята с тестового клиента и файлов PTS. Данные на Live-серверах, в т.ч. названия и награды, могут измениться.
+    <video class="custom-emoji emoji-anim" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/warn.webm" type="video/webm"></video> <strong>ВАЖНО:</strong> Вся информация взята с тестового клиента и файлов PTS. Данные на Live-серверах, в т.ч. названия и награды, могут измениться.
   </div>
 
   <section class="content-card" id="skyline-changes">
@@ -1166,7 +1281,7 @@
   
 </figure>
     <p class="sub-label">Новые локации в Долине Скайлайн</p>
-    <p>📍На карте Долины Скайлайн появились <strong>5 новых локаций:</strong></p>
+    <p><video class="custom-emoji emoji-anim" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/locations.webm" type="video/webm"></video> На карте Долины Скайлайн появились <strong>5 новых локаций:</strong></p>
     <ul class="pill-list">
       <li><strong>Аванпост Мурманс-Ран</strong></li>
       <li><strong>Блокпост Скайлайн</strong></li>
@@ -1191,16 +1306,16 @@
     </ul>
 
     <div class="callout callout-warn">
-      ❗️ <strong>Важно для владельцев C.A.M.P.:</strong> из-за переработки рельефа (особенно в районе <strong>Трёх прудов</strong>) лагеря в Долине Скайлайн могут частично уйти под землю или сломаться. Если у вас там стоит любимый C.A.M.P., будьте готовы к переезду или перестройке после выхода патча.
+      <video class="custom-emoji emoji-anim" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/warn.webm" type="video/webm"></video> <strong>Важно для владельцев C.A.M.P.:</strong> из-за переработки рельефа (особенно в районе <strong>Трёх прудов</strong>) лагеря в Долине Скайлайн могут частично уйти под землю или сломаться. Если у вас там стоит любимый C.A.M.P., будьте готовы к переезду или перестройке после выхода патча.
     </div>
   </section>
 
   <section class="content-card" id="skyline-quest">
     <h2>Новый квест «Мозговой штурм»</h2>
-    <p>🧠 В Долине Скайлайн появилась новая коллекционная активность — аналог «Грязного белья» из Бернинг-Спрингс, только вместо чемоданчиков Абраксо с разведданными предстоит собирать <strong>стеклянные банки с живыми мозгами</strong>.</p>
+    <p><img class="custom-emoji" src="images/emojis/brain.svg" alt="" aria-hidden="true"> В Долине Скайлайн появилась новая коллекционная активность — аналог «Грязного белья» из Бернинг-Спрингс, только вместо чемоданчиков Абраксо с разведданными предстоит собирать <strong>стеклянные банки с живыми мозгами</strong>.</p>
 
     <div class="callout callout-info">
-      👍По сути, Bethesda спустя два года вернула вырезанный в 2024-м контент Долины Скайлайн: тогда из релиза убрали личную встречу с <strong>доктором Реджиной Маркс</strong> (гуль из Убежища 63) и закрытый президентский бункер под Коричневым домом в лагере Рапидан.
+      <video class="custom-emoji emoji-anim" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/like.webm" type="video/webm"></video> По сути, Bethesda спустя два года вернула вырезанный в 2024-м контент Долины Скайлайн: тогда из релиза убрали личную встречу с <strong>доктором Реджиной Маркс</strong> (гуль из Убежища 63) и закрытый президентский бункер под Коричневым домом в лагере Рапидан.
     </div>
 
     <h3>Как начать квест?</h3>
@@ -1271,10 +1386,9 @@
     </ul>
     <p class="sub-label">Легальные способы поиска:</p>
     <div class="link-stack">
-      <div class="link-banner">📜 <a href="https://rueso.ru/f76-map?region=006923e8&amp;layers=brains-in-jars" target="_blank" rel="noopener">Карта всех мест</a></div>
-      <div class="link-banner">🎞 <a href="https://www.youtube.com/watch?v=K9BcDNyo6nQ&amp;t=42s&amp;pp=0gcJCUYIAYcqIYzv" target="_blank" rel="noopener">Полный маршрут по сбору</a></div>
+      <div class="link-banner"><img class="custom-emoji" src="images/emojis/scroll.svg" alt="" aria-hidden="true"> <a href="https://rueso.ru/f76-map?region=006923e8&amp;layers=brains-in-jars" target="_blank" rel="noopener">Карта всех мест</a></div>
+      <div class="link-banner"><img class="custom-emoji emoji-yt" src="images/emojis/youtube.svg" alt="" aria-hidden="true"> <a href="https://www.youtube.com/watch?v=K9BcDNyo6nQ&amp;t=42s&amp;pp=0gcJCUYIAYcqIYzv" target="_blank" rel="noopener">Полный маршрут по сбору</a></div>
     </div>
-    <p class="muted-note">Нелегальные способы <em>(осуждаю, не будет тут нелегальных способов. Или будет... глянь в комментах. Мож там чего есть...)</em></p>
   </section>
 
   <section class="content-card faq-section" id="skyline-faq">
@@ -1313,11 +1427,11 @@
       <div class="pager">
         <button type="button" class="pager-btn" data-goto="pets">
           <span class="pager-label">← Предыдущий раздел</span>
-          <span>🐶 Мировые питомцы</span>
+          <span><video class="custom-emoji emoji-anim" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/dog_first.webm" type="video/webm"></video> Мировые питомцы</span>
         </button>
         <button type="button" class="pager-btn next" data-goto="headhunts">
           <span class="pager-label">Следующий раздел →</span>
-          <span>⛷ Охоты за головами в Долине Скайлайн</span>
+          <span><video class="custom-emoji emoji-anim" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/headhunts.webm" type="video/webm"></video> Охоты за головами в Долине Скайлайн</span>
         </button>
       </div>
     </article>
@@ -1337,12 +1451,12 @@
 
 <div class="verbatim-source" data-src="Head_Hunts.docx">
   <header class="section-header">
-    <h1>⛷ Охоты за головами в Долине Скайлайн</h1>
+    <h1><video class="custom-emoji emoji-anim" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/headhunts.webm" type="video/webm"></video> Охоты за головами в Долине Скайлайн</h1>
     <p class="lead"><strong>Знакомая "живая" активность расширяется</strong> — теперь опасных целей и контрактов хватает и на юге Аппалачии.</p>
   </header>
 
   <div class="callout callout-warn">
-    ❗️ <strong>ВАЖНО:</strong> Вся информация взята с тестового клиента и файлов PTS. Данные на Live-серверах, в т.ч. награды, механики и значения, могут измениться.
+    <video class="custom-emoji emoji-anim" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/warn.webm" type="video/webm"></video> <strong>ВАЖНО:</strong> Вся информация взята с тестового клиента и файлов PTS. Данные на Live-серверах, в т.ч. награды, механики и значения, могут измениться.
   </div>
 
   <section class="content-card" id="hh-start">
@@ -1354,7 +1468,7 @@
 </figure>
     <p>Новым хабом активности в регионе становится <strong>«Торговый пост»</strong> (бывший «Магазин»).</p>
     <div class="callout callout-info">
-      🎩 Заправляет местными контрактами <strong>Маршал Кэнтон</strong> (он же Фрэнк Кэнтон) — перепрограммированный робомозг в ковбойской шляпе, который перенял <a href="https://en.wikipedia.org/wiki/Frank_M._Canton" target="_blank" rel="noopener">личность знаменитого законника Дикого Запада</a> и отслеживает опасных «гостей», понаехавших в Долину.
+      <img class="custom-emoji" src="images/emojis/marshal.svg" alt="" aria-hidden="true"> Заправляет местными контрактами <strong>Маршал Кэнтон</strong> (он же Фрэнк Кэнтон) — перепрограммированный робомозг в ковбойской шляпе, который перенял <a href="https://en.wikipedia.org/wiki/Frank_M._Canton" target="_blank" rel="noopener">личность знаменитого законника Дикого Запада</a> и отслеживает опасных «гостей», понаехавших в Долину.
     </div>
   </section>
 
@@ -1364,7 +1478,7 @@
 
     <div class="two-col-grid">
       <div class="mini-card">
-        <h3>❤️ Охота на мелких сошек</h3>
+        <h3><span class="num-badge" aria-hidden="true">1</span> Охота на мелких сошек</h3>
         <ul>
           <li>Соло-активность в формате повторно запускаемых заданий.</li>
           <li>Запускается через <strong>стопку объявлений</strong> на Торговом посту.</li>
@@ -1373,7 +1487,7 @@
         </ul>
       </div>
       <div class="mini-card">
-        <h3>❤️ Охота на крупные цели</h3>
+        <h3><span class="num-badge" aria-hidden="true">2</span> Охота на крупные цели</h3>
         <ul>
           <li>Публичная активность для всего сервера (одновременно на сервере может идти только одна охота — или в Скайлайне, или в Бернинг-Спрингс).</li>
           <li>Запускается через <strong>доску объявлений</strong> на Торговом посту (нужен плакат)</li>
@@ -1382,7 +1496,7 @@
     </div>
 
     <div class="callout callout-accent">
-      💵 Плакат можно получить за убийство мелкой сошки или приобрести у <strong>Маршала Кэнтона за 5000 крышек</strong>.
+      <img class="custom-emoji" src="images/emojis/caps.svg" alt="" aria-hidden="true"> Плакат можно получить за убийство мелкой сошки или приобрести у <strong>Маршала Кэнтона за 5000 крышек</strong>.
     </div>
   </section>
 
@@ -1440,11 +1554,11 @@
       <div class="pager">
         <button type="button" class="pager-btn" data-goto="skyline">
           <span class="pager-label">← Предыдущий раздел</span>
-          <span>🧭 Квест «Мозговой штурм» и Долина Скайлайн</span>
+          <span><video class="custom-emoji emoji-anim" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/skyline.webm" type="video/webm"></video> Квест «Мозговой штурм» и Долина Скайлайн</span>
         </button>
         <button type="button" class="pager-btn next" data-goto="seasons">
           <span class="pager-label">Следующий раздел →</span>
-          <span>🎟 Сезоны, оружие, рыбалка и правки</span>
+          <span><img class="custom-emoji" src="images/emojis/season.svg" alt="" aria-hidden="true"> Сезоны, оружие, рыбалка и правки</span>
         </button>
       </div>
     </article>
@@ -1469,13 +1583,13 @@
   </header>
 
   <div class="callout callout-warn">
-    ❗️ <strong>ВАЖНО:</strong> Вся информация взята с тестового клиента и файлов PTS. Данные на Live-серверах, в т.ч. состав наград и характеристики, могут измениться.
+    <video class="custom-emoji emoji-anim" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/warn.webm" type="video/webm"></video> <strong>ВАЖНО:</strong> Вся информация взята с тестового клиента и файлов PTS. Данные на Live-серверах, в т.ч. состав наград и характеристики, могут измениться.
   </div>
 
   <section class="content-card" id="seasons-boards">
     <h2>27-й сезон «You’re S.P.E.C.I.A.L.» и 2-й легаси-сезон «Город Стали»</h2>
     <p>Центральной тематикой <strong>27-го сезона «You’re S.P.E.C.I.A.L.» станет «Волт-Тек»</strong></p>
-    <p class="sub-label">🎟 Награды, которые могут заинтересовать вас:</p>
+    <p class="sub-label"><img class="custom-emoji" src="images/emojis/season.svg" alt="" aria-hidden="true"> Награды, которые могут заинтересовать вас:</p>
     <ul>
       <li><strong>Наконец-то!!!</strong> <a href="https://rueso.ru/f76-atomic-shop/00931588-gold-desk-fan" target="_blank" rel="noopener">Золотой настольный вентилятор</a>! Именно его многие ждали!!!</li>
       <li><strong>3 новых питомца:</strong> <a href="https://rueso.ru/f76-atomic-shop/00928044-vault-tec-robopaw-steel-cat" target="_blank" rel="noopener">Стальной кот Роболап от «Волт-Тек»</a>, <a href="https://rueso.ru/f76-atomic-shop/00928043-vault-tec-robopaw-steel-dog" target="_blank" rel="noopener">Стальной пёс Роболап от «Волт-Тек»</a> и <a href="https://rueso.ru/f76-atomic-shop/00924dcb-blood-eagle-radhog" target="_blank" rel="noopener">Радкабан Кровавых Орлов</a>.</li>
@@ -1486,7 +1600,7 @@
     </ul>
 
     <div class="link-banner">
-      📜 <a href="https://rueso.ru/f76-atomic-shop/season/27-youre-special" target="_blank" rel="noopener">С полным списком знакомимся тут</a>
+      <img class="custom-emoji" src="images/emojis/scroll.svg" alt="" aria-hidden="true"> <a href="https://rueso.ru/f76-atomic-shop/season/27-youre-special" target="_blank" rel="noopener">С полным списком знакомимся тут</a>
     </div>
 
     <h3><strong>2-й легаси-сезон — бывший </strong><a href="https://rueso.ru/f76-atomic-shop/season/10-red-rocket-across-america-presents-the-city-of-steel" target="_blank" rel="noopener">10-й сезон «Город Стали»</a></h3>
@@ -1522,7 +1636,7 @@
     </ul>
 
     <div class="callout callout-warn">
-      <strong>❗️ Важная оговорка разработчиков:</strong> прямо в патчноутах PTS Bethesda предупредила, что <strong>часть новых оружейных модов, требующих схем для изучения, может не попасть в зимнее обновление 72</strong> и выйдет позже.
+      <strong><video class="custom-emoji emoji-anim" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/warn.webm" type="video/webm"></video> Важная оговорка разработчиков:</strong> прямо в патчноутах PTS Bethesda предупредила, что <strong>часть новых оружейных модов, требующих схем для изучения, может не попасть в зимнее обновление 72</strong> и выйдет позже.
     </div>
 
     <h3>Прочие правки оружия, брони и перков:</h3>
@@ -1559,7 +1673,7 @@
     </ul>
 
     <div class="callout callout-warn">
-      <p><strong>❗️Про «автоматический Плазмокастер/Плазмомет» — не спешите вестись на хайп</strong></p>
+      <p><strong><video class="custom-emoji emoji-anim" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/warn.webm" type="video/webm"></video>Про «автоматический Плазмокастер/Плазмомет» — не спешите вестись на хайп</strong></p>
       <p>В конце октября – начале ноября на YouTube и среди тестеров снова начали разносить молву про «автоматический ресивер для Плазмомета». На деле ситуация куда прозаичнее:</p>
       <ul>
         <li>Автоматический ресивер и ресивер дробовика для Плазмомета лежат в файлах и на PTS ещё с конца 2025 года, а летом 2026-го даже засветились в списке модов с припиской «найти схему» — после чего Bethesda пояснила, что отложила их на будущее обновление (под отдельную награду).</li>
@@ -1571,7 +1685,7 @@
   <section class="content-card" id="seasons-fishing">
     <h2>Золотой аксолотль и зимняя рыба</h2>
 
-    <h3>🟡 Золотой аксолотль</h3>
+    <h3><img class="custom-emoji" src="images/emojis/gold_axolotl.svg" alt="" aria-hidden="true"> Золотой аксолотль</h3>
     <p>Долгое время Золотой аксолотль оставался на уровне тонких спойлеров — разработчики несколько раз подмигивали игрокам в постах и роликах фразами про «редкого сверкающего золотого аксолотля, которого замечали то тут, то там». Теперь его официально добавили в игру, и на PTS он уже реально ловится.</p>
     <ul>
       <li><strong>Где и как ловится:</strong> отдельного постоянного региона у него нет — по данным файлов, Золотой аксолотль <strong>подменяет обычного ежемесячного аксолотля с некоторым шансом</strong>. То есть ловить его нужно в тех же двух регионах, где в текущем месяце водится актуальный аксолотль, на улучшенную/превосходную наживку (лучше в дождливую или ядерную погоду).</li>
@@ -1587,7 +1701,7 @@
 
     <h3>Зимняя сезонная рыба</h3>
     <div class="callout callout-info">
-      ❗️<strong>Ловить пока рано</strong>: по зимней рыбоньке будет отдельный пост с графикой ближе к ее появлению в водах Аппалачии, а именно к <strong>22 декабря 2026 года</strong>.
+      <video class="custom-emoji emoji-anim" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/warn.webm" type="video/webm"></video><strong>Ловить пока рано</strong>: по зимней рыбоньке будет отдельный пост с графикой ближе к ее появлению в водах Аппалачии, а именно к <strong>22 декабря 2026 года</strong>.
     </div>
     <p>А сейчас коротко:</p>
     <ul>
@@ -1601,9 +1715,9 @@
       </li>
       <li><strong>Новые зимние испытания рыбалки:</strong>
         <ul>
-          <li>Поймать 1 зимнюю рыбу ➡️ <strong>Титул C.A.M.P.: «Уютная»</strong></li>
-          <li>Поймать 15 зимних рыб ➡️ <strong>Титул игрока: «Морозный»</strong></li>
-          <li>Поймать легендарного «Фастенфиша» ➡️ <strong>Рецепт: зимний рыбный соус</strong></li>
+          <li>Поймать 1 зимнюю рыбу <video class="custom-emoji emoji-anim emoji-arrow" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/arrow.webm" type="video/webm"></video> <strong>Титул C.A.M.P.: «Уютная»</strong></li>
+          <li>Поймать 15 зимних рыб <video class="custom-emoji emoji-anim emoji-arrow" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/arrow.webm" type="video/webm"></video> <strong>Титул игрока: «Морозный»</strong></li>
+          <li>Поймать легендарного «Фастенфиша» <video class="custom-emoji emoji-anim emoji-arrow" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/arrow.webm" type="video/webm"></video> <strong>Рецепт: зимний рыбный соус</strong></li>
         </ul>
       </li>
     </ul>
@@ -1638,7 +1752,7 @@
     </ul>
 
     <div class="callout callout-warn">
-      <p><strong>❗️ Не перепутайте с весенним патчем!</strong></p>
+      <p><strong><video class="custom-emoji emoji-anim" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/warn.webm" type="video/webm"></video> Не перепутайте с весенним патчем!</strong></p>
       <p>Осенью на PTS обкатывали новую около-эндгейм-активность «Логова» (в файлах уже имеются испытания на босса <strong>Бродягу</strong> с 4★-легендарками и титулами), ящик за закрытие Рейда и переработку бонуса комплекта силовой брони <strong>Hellcat</strong>. <strong>«Логова»</strong> официально запланированы только на <strong>весну 2027 года</strong>, и правки по силовой Hellcat с ящиком за Рейд, скорее всего, выйдут вместе с ними.</p>
     </div>
   </section>
@@ -1647,7 +1761,7 @@
       <div class="pager">
         <button type="button" class="pager-btn" data-goto="headhunts">
           <span class="pager-label">← Предыдущий раздел</span>
-          <span>⛷ Охоты за головами в Долине Скайлайн</span>
+          <span><video class="custom-emoji emoji-anim" autoplay loop muted playsinline disablepictureinpicture aria-hidden="true"><source src="images/emojis/headhunts.webm" type="video/webm"></video> Охоты за головами в Долине Скайлайн</span>
         </button>
         <div></div>
       </div>
